@@ -16,7 +16,8 @@ const ACCOUNT_SHEETS = {
   Registrations: ['StudentId','FullName','Email','Mobile','RegisteredAt'],
   LoginHistory: ['StudentId','FullName','Email','Mobile','LoggedInAt']
 };
-const PORT = 3001;
+// const PORT = 3001;
+const PORT = process.env.PORT || 3001;
 const app = express();
 app.use(cors());
 app.use(express.json({ limit: '1mb' }));
