@@ -431,4 +431,21 @@ app.post('/api/exam/submit', auth, (req,res) => {
     res.json({ result, review });
   } catch(e) { res.status(500).json({ error:e.message || 'Could not save result.' }); }
 });
+
+app.get('/api/admin/download/:filename', (req, res) => {
+  const allowedFiles = ['accounts.xlsx', 'results.xlsx', 'questions.xlsx'];
+  const fileName = req.params.filename;
+
+  if (!allowedFiles.includes(fileName)) {
+    return res.status(400).json({ error: 'Invalid file name' });
+  }
+
+  const filePath = path.join(DATA, fileName);
+  if (!fs.existsSync(filePath)) {
+    return res.status(404).json({ error: 'File not found yet' });
+  }
+
+  res.download(filePath);
+});
+
 app.listen(PORT, () => console.log(`Examly API running at http://localhost:${PORT}`));
