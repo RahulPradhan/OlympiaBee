@@ -3,7 +3,7 @@ import './dashboard.css';
 import pencilFlight from './assets/flying-pencil-kids-green.webp';
 
 
-const API = 'https://onrender.com/api';
+const API = 'https://olympiabee.onrender.com/api';
 const LETTERS = ['A','B','C','D'];
 
 async function request(path, options = {}) {
