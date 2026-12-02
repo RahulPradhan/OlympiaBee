@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import './dashboard.css';
 import pencilFlight from './assets/flying-pencil-kids-green.webp';
-const API_BASE = "https://olympiabee.onrender.com";
-// const API = '/api';
-const API = 'https://olympiabee.onrender.com';
+
+
+const API = 'https://onrender.com';
 const LETTERS = ['A','B','C','D'];
 
 async function request(path, options = {}) {
