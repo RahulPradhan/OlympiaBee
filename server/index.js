@@ -7,7 +7,8 @@ import { fileURLToPath } from 'node:url';
 import XLSX from 'xlsx';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const DATA = path.join(__dirname, 'data');
+const DEFAULT_DATA = path.join(__dirname, 'data');
+const DATA = path.resolve(process.env.DATA_DIR || DEFAULT_DATA);
 const QUESTIONS_FILE = path.join(DATA, 'questions.xlsx');
 const USERS_FILE = path.join(DATA, 'users.json');
 const RESULTS_FILE = path.join(DATA, 'results.xlsx');
@@ -16,6 +17,14 @@ const ACCOUNT_SHEETS = {
   Registrations: ['StudentId','FullName','Email','Mobile','RegisteredAt'],
   LoginHistory: ['StudentId','FullName','Email','Mobile','LoggedInAt']
 };
+fs.mkdirSync(DATA, { recursive:true });
+if (DATA !== DEFAULT_DATA) {
+  for (const fileName of ['accounts.xlsx', 'questions.xlsx', 'results.xlsx', 'users.json']) {
+    const source = path.join(DEFAULT_DATA, fileName);
+    const destination = path.join(DATA, fileName);
+    if (!fs.existsSync(destination) && fs.existsSync(source)) fs.copyFileSync(source, destination);
+  }
+}
 // const PORT = 3001;
 const PORT = process.env.PORT || 3001;
 const app = express();
@@ -54,24 +63,75 @@ function loadAccountsWorkbook() {
     if (!workbook.Sheets[sheetName]) {
       XLSX.utils.book_append_sheet(workbook, XLSX.utils.aoa_to_sheet([headers]), sheetName);
       changed = true;
+      continue;
+    }
+    const worksheet = workbook.Sheets[sheetName];
+    const headerRow = XLSX.utils.sheet_to_json(worksheet, { header:1, defval:'' })[0] || [];
+    let appendAt = headerRow.reduce((last, header, index) => header ? index + 1 : last, 0);
+    for (const header of headers) {
+      if (headerRow.includes(header)) continue;
+      XLSX.utils.sheet_add_aoa(worksheet, [[header]], { origin:{ r:0, c:appendAt } });
+      headerRow[appendAt] = header;
+      appendAt++;
+      changed = true;
     }
   }
   return { workbook, changed };
 }
 function appendAccountRecord(sheetName, record) {
   const { workbook } = loadAccountsWorkbook();
-  XLSX.utils.sheet_add_json(workbook.Sheets[sheetName], [record], {
-    header:ACCOUNT_SHEETS[sheetName],
+  const worksheet = workbook.Sheets[sheetName];
+  const headers = (XLSX.utils.sheet_to_json(worksheet, { header:1, defval:'' })[0] || []).filter(Boolean);
+  XLSX.utils.sheet_add_json(worksheet, [record], {
+    header:headers,
     skipHeader:true,
     origin:-1
   });
   XLSX.writeFile(workbook, ACCOUNTS_FILE);
+}
+function localizeExistingAccountTimestamps(worksheet, timestampHeader) {
+  const rows = XLSX.utils.sheet_to_json(worksheet, { header:1, defval:'' });
+  const headers = rows[0] || [];
+  const timestampColumn = headers.indexOf(timestampHeader);
+  const mobileColumn = headers.indexOf('Mobile');
+  if (timestampColumn < 0 || mobileColumn < 0) return false;
+  let changed = false;
+  rows.slice(1).forEach((row, index) => {
+    const timestamp = row[timestampColumn];
+    const mobile = row[mobileColumn];
+    const timestampAddress = XLSX.utils.encode_cell({ r:index + 1, c:timestampColumn });
+    const mobileAddress = XLSX.utils.encode_cell({ r:index + 1, c:mobileColumn });
+    const timestampText = typeof timestamp === 'string' ? timestamp : '';
+    const isoTimestamp = /^\d{4}-\d{2}-\d{2}T.*Z$/.test(timestampText);
+    const mobileDigits = String(timestamp ?? '').replace(/\D/g, '');
+    const mobileWasSavedAsTimestamp = /^\d{10}$/.test(mobileDigits) &&
+      typeof mobile === 'string' &&
+      (/^\d{4}-\d{2}-\d{2}T.*Z$/.test(mobile) || /^\d{2}\/\d{2}\/\d{4}, \d{2}:\d{2}:\d{2} [ap]m$/i.test(mobile));
+
+    if (mobileWasSavedAsTimestamp) {
+      const date = /^\d{4}-\d{2}-\d{2}T.*Z$/.test(mobile) ? new Date(mobile) : null;
+      worksheet[timestampAddress] = {
+        t:'s',
+        v:date && !Number.isNaN(date.getTime()) ? indiaTimestamp(date) : mobile
+      };
+      worksheet[mobileAddress] = { t:'s', v:mobileDigits };
+      changed = true;
+    } else if (isoTimestamp) {
+      const date = new Date(timestampText);
+      if (Number.isNaN(date.getTime())) return;
+      worksheet[timestampAddress] = { t:'s', v:indiaTimestamp(date) };
+      changed = true;
+    }
+  });
+  return changed;
 }
 function initializeAccountsWorkbook() {
   const { workbook, changed:created } = loadAccountsWorkbook();
   const worksheet = workbook.Sheets.Registrations;
   const registeredIds = new Set(XLSX.utils.sheet_to_json(worksheet, { defval:'' }).map(row => String(row.StudentId)));
   let changed = created;
+  if (localizeExistingAccountTimestamps(worksheet, 'RegisteredAt')) changed = true;
+  if (localizeExistingAccountTimestamps(workbook.Sheets.LoginHistory, 'LoggedInAt')) changed = true;
   readUsers().forEach(student => {
     if (registeredIds.has(student.id)) return;
     XLSX.utils.sheet_add_json(worksheet, [{
@@ -79,7 +139,7 @@ function initializeAccountsWorkbook() {
       FullName:student.name,
       Email:student.email,
       Mobile:student.mobile || '',
-      RegisteredAt:student.registeredAt || ''
+      RegisteredAt:student.registeredAt ? indiaTimestamp(new Date(student.registeredAt)) : ''
     }], { header:ACCOUNT_SHEETS.Registrations, skipHeader:true, origin:-1 });
     registeredIds.add(student.id);
     changed = true;
@@ -213,7 +273,7 @@ app.post('/api/auth/register', (req,res) => {
       FullName:student.name,
       Email:student.email,
       Mobile:student.mobile,
-      RegisteredAt:student.registeredAt
+      RegisteredAt:indiaTimestamp(new Date(student.registeredAt))
     });
   } catch(e) {
     try {

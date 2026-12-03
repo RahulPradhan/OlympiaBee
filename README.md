@@ -43,5 +43,8 @@ TWILIO_FROM_NUMBER=+1...
 ## Account activity
 Registration details and successful login events are also recorded in `server/data/accounts.xlsx`, in the `Registrations` and `LoginHistory` sheets. The workbook contains student ID, name, email, and timestamps; passwords and password hashes are never exported. Existing accounts are added when the server starts, but their registration timestamp is left blank if it was not previously recorded.
 
+## Render file persistence
+Render's default service filesystem is ephemeral, so changes to `accounts.xlsx`, `users.json`, and `results.xlsx` can disappear after a restart or redeploy. To keep them, attach a Persistent Disk to the web service with mount path `/var/data` and set the service environment variable `DATA_DIR=/var/data`. On first startup, files that are missing on the disk are copied from `server/data`; after that, the disk files are used and are not overwritten. The workbook filename must be `accounts.xlsx` (not `accounts.xlsz`).
+
 ## Important limitations
 This is a starter app for a trusted local environment, not a production-secure public exam platform. Authentication sessions are kept in server memory and expire when the server restarts. There is no admin UI or role system; manage the question workbook directly. The timer runs in the student's browser, so it is suitable for practice/classroom use, not high-stakes exams. For public internet use or simultaneous remote students, deploy behind HTTPS and add hardened sessions, admin roles, server-enforced exam timing, backups, and database storage.
