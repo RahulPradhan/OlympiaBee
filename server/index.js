@@ -256,7 +256,7 @@ app.post('/api/auth/otp/send', async (req,res) => {
   const code = String(crypto.randomInt(100000, 1000000));
   otpSessions.set(mobile, { code, expiresAt:Date.now() + 5*60*1000, attempts:0, studentId:student.id });
   try {
-    await sendSms(mobile, `Your OlympIQ login OTP is ${code}. It expires in 5 minutes.`);
+    await sendSms(mobile, `Your OlympiaBee login OTP is ${code}. It expires in 5 minutes.`);
   } catch(e) {
     otpSessions.delete(mobile);
     return res.status(502).json({ error:`Could not send SMS: ${e.message}` });

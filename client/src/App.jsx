@@ -6,7 +6,7 @@ import olympiaBeeLogo from './assets/logo.png';
 
 
 const API = 'https://olympiabee.onrender.com/api';
-const LETTERS = ['A','B','C','D'];
+const LETTERS = ['A', 'B', 'C', 'D'];
 const CLASS_LOAD_MAX_ATTEMPTS = 3;
 const HEADER_IDLE_REVEAL_MS = 2200;
 const RAINBOW_HOVER_SELECTOR = '.auth-layout, .content, .landing-card, .guest-selection, .guest-page .question-card, .guest-page .result-card';
@@ -63,10 +63,10 @@ function useHeaderScrolled() {
     };
     previousScrollY.current = window.scrollY;
     updateHeader();
-    window.addEventListener('scroll', updateHeader, { passive:true });
-    window.addEventListener('pointermove', revealWhenIdle, { passive:true });
-    window.addEventListener('pointerdown', revealWhenIdle, { passive:true });
-    window.addEventListener('touchstart', revealWhenIdle, { passive:true });
+    window.addEventListener('scroll', updateHeader, { passive: true });
+    window.addEventListener('pointermove', revealWhenIdle, { passive: true });
+    window.addEventListener('pointerdown', revealWhenIdle, { passive: true });
+    window.addEventListener('touchstart', revealWhenIdle, { passive: true });
     window.addEventListener('keydown', revealWhenIdle);
     return () => {
       clearTimeout(idleTimer);
@@ -82,17 +82,17 @@ function useHeaderScrolled() {
 }
 
 function Auth({ onLogin, onBack, theme, onToggleTheme }) {
-  const [mode,setMode] = useState('register');
-  const [loginMethod,setLoginMethod] = useState('password');
-  const [name,setName] = useState('');
-  const [email,setEmail] = useState('');
-  const [mobile,setMobile] = useState('');
-  const [password,setPassword] = useState('');
-  const [otp,setOtp] = useState('');
-  const [otpSent,setOtpSent] = useState(false);
-  const [demoOtp,setDemoOtp] = useState('');
-  const [error,setError] = useState('');
-  const [busy,setBusy] = useState(false);
+  const [mode, setMode] = useState('register');
+  const [loginMethod, setLoginMethod] = useState('password');
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [mobile, setMobile] = useState('');
+  const [password, setPassword] = useState('');
+  const [otp, setOtp] = useState('');
+  const [otpSent, setOtpSent] = useState(false);
+  const [demoOtp, setDemoOtp] = useState('');
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -105,9 +105,9 @@ function Auth({ onLogin, onBack, theme, onToggleTheme }) {
     try {
       let data;
       if (mode === 'login' && loginMethod === 'otp') {
-        data = await request('/auth/otp/verify', { method:'POST', body:JSON.stringify({ mobile, otp }) });
+        data = await request('/auth/otp/verify', { method: 'POST', body: JSON.stringify({ mobile, otp }) });
       } else {
-        data = await request(`/auth/${mode}`, { method:'POST', body:JSON.stringify({ name, email, mobile, password }) });
+        data = await request(`/auth/${mode}`, { method: 'POST', body: JSON.stringify({ name, email, mobile, password }) });
       }
       localStorage.setItem('examly_token', data.token);
       onLogin(data.student);
@@ -118,7 +118,7 @@ function Auth({ onLogin, onBack, theme, onToggleTheme }) {
   async function sendOtp() {
     setError(''); setBusy(true);
     try {
-      const data = await request('/auth/otp/send', { method:'POST', body:JSON.stringify({ mobile }) });
+      const data = await request('/auth/otp/send', { method: 'POST', body: JSON.stringify({ mobile }) });
       setOtpSent(true);
       setDemoOtp(data.demoOtp || '');
       setError('');
@@ -131,32 +131,32 @@ function Auth({ onLogin, onBack, theme, onToggleTheme }) {
       <div className="auth-card">
         <div className="auth-actions">
           <button className="back" onClick={onBack}>← Back to exam selection</button>
-          <ThemeToggle theme={theme} onToggle={onToggleTheme}/>
+          <ThemeToggle theme={theme} onToggle={onToggleTheme} />
         </div>
         <BrandLogo />
         <div className="eyebrow">STUDENT PORTAL</div>
         <h1>{mode === 'register' ? 'Create your account.' : 'Welcome back.'}</h1>
         <p className="muted">Sign in to access your examinations and results.</p>
         {mode === 'login' && <div className="auth-tabs">
-          <button type="button" className={loginMethod === 'password' ? 'active' : ''} onClick={()=>{setLoginMethod('password');setError('');}}>Password</button>
-          <button type="button" className={loginMethod === 'otp' ? 'active' : ''} onClick={()=>{setLoginMethod('otp');setError('');}}>Mobile OTP</button>
+          <button type="button" className={loginMethod === 'password' ? 'active' : ''} onClick={() => { setLoginMethod('password'); setError(''); }}>Password</button>
+          <button type="button" className={loginMethod === 'otp' ? 'active' : ''} onClick={() => { setLoginMethod('otp'); setError(''); }}>Mobile OTP</button>
         </div>}
         <form onSubmit={submit}>
-          {mode === 'register' && <label>Full name<input required value={name} onChange={e=>setName(e.target.value)} placeholder="Your name"/></label>}
-          {(mode === 'register' || loginMethod === 'password') && <label>Email address<input required type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@example.com"/></label>}
-          {(mode === 'register' || loginMethod === 'otp') && <label>Mobile number<input required type="tel" inputMode="numeric" pattern="[0-9]{10}" maxLength="10" value={mobile} onChange={e=>{setMobile(e.target.value.replace(/\D/g,''));setOtpSent(false);setDemoOtp('');}} placeholder="10-digit mobile number"/></label>}
-          {mode === 'register' && <label>Password<input required minLength="6" type="password" value={password} onChange={e=>setPassword(e.target.value)} placeholder="At least 6 characters"/></label>}
-          {mode === 'login' && loginMethod === 'password' && <label>Password<input required type="password" value={password} onChange={e=>setPassword(e.target.value)} placeholder="Your password"/></label>}
+          {mode === 'register' && <label>Full name<input required value={name} onChange={e => setName(e.target.value)} placeholder="Your name" /></label>}
+          {(mode === 'register' || loginMethod === 'password') && <label>Email address<input required type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="you@example.com" /></label>}
+          {(mode === 'register' || loginMethod === 'otp') && <label>Mobile number<input required type="tel" inputMode="numeric" pattern="[0-9]{10}" maxLength="10" value={mobile} onChange={e => { setMobile(e.target.value.replace(/\D/g, '')); setOtpSent(false); setDemoOtp(''); }} placeholder="10-digit mobile number" /></label>}
+          {mode === 'register' && <label>Password<input required minLength="6" type="password" value={password} onChange={e => setPassword(e.target.value)} placeholder="At least 6 characters" /></label>}
+          {mode === 'login' && loginMethod === 'password' && <label>Password<input required type="password" value={password} onChange={e => setPassword(e.target.value)} placeholder="Your password" /></label>}
           {mode === 'login' && loginMethod === 'otp' && <>
             <button type="button" className="secondary full" disabled={busy || mobile.length !== 10} onClick={sendOtp}>{otpSent ? 'Resend OTP' : 'Send OTP'}</button>
             {demoOtp && <div className="otp-demo">Development OTP: <strong>{demoOtp}</strong></div>}
-            {otpSent && <label>Enter OTP<input required type="text" inputMode="numeric" pattern="[0-9]{6}" maxLength="6" value={otp} onChange={e=>setOtp(e.target.value.replace(/\D/g,''))} placeholder="6-digit OTP"/></label>}
+            {otpSent && <label>Enter OTP<input required type="text" inputMode="numeric" pattern="[0-9]{6}" maxLength="6" value={otp} onChange={e => setOtp(e.target.value.replace(/\D/g, ''))} placeholder="6-digit OTP" /></label>}
           </>}
           {error && <div className="error">{error}</div>}
           {!(mode === 'login' && loginMethod === 'otp') && <button className="primary full" disabled={busy}>{busy ? 'Please wait…' : mode === 'register' ? 'Create account' : 'Login'}</button>}
           {mode === 'login' && loginMethod === 'otp' && <button className="primary full" disabled={busy || !otpSent} onClick={submit}>{busy ? 'Please wait…' : 'Verify & Login'}</button>}
         </form>
-        <p className="switch">{mode === 'register' ? 'Already registered?' : 'New student?'} <button onClick={()=>{setMode(mode==='register'?'login':'register');setError('');setOtpSent(false);setDemoOtp('');}}>{mode==='register'?'Login':'Register'}</button></p>
+        <p className="switch">{mode === 'register' ? 'Already registered?' : 'New student?'} <button onClick={() => { setMode(mode === 'register' ? 'login' : 'register'); setError(''); setOtpSent(false); setDemoOtp(''); }}>{mode === 'register' ? 'Login' : 'Register'}</button></p>
       </div>
       <div className="auth-illustration">
         <div className="illustration-frame">
@@ -169,17 +169,17 @@ function Auth({ onLogin, onBack, theme, onToggleTheme }) {
 
 function GuestExam({ classes, subjects, theme, onToggleTheme, onBack }) {
   const { headerScrolled, headerHidden } = useHeaderScrolled();
-  const [selectedClass,setSelectedClass] = useState(String(classes[0] || ''));
-  const [selectedSubject,setSelectedSubject] = useState('');
-  const [availableSubjects,setAvailableSubjects] = useState([]);
-  const [exam,setExam] = useState([]);
-  const [answers,setAnswers] = useState({});
-  const [index,setIndex] = useState(0);
-  const [view,setView] = useState('selection');
-  const [result,setResult] = useState(null);
-  const [review,setReview] = useState([]);
-  const [loading,setLoading] = useState(false);
-  const [error,setError] = useState('');
+  const [selectedClass, setSelectedClass] = useState(String(classes[0] || ''));
+  const [selectedSubject, setSelectedSubject] = useState('');
+  const [availableSubjects, setAvailableSubjects] = useState([]);
+  const [exam, setExam] = useState([]);
+  const [answers, setAnswers] = useState({});
+  const [index, setIndex] = useState(0);
+  const [view, setView] = useState('selection');
+  const [result, setResult] = useState(null);
+  const [review, setReview] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
 
   useEffect(() => {
     if (!selectedClass) { setAvailableSubjects([]); setSelectedSubject(''); return; }
@@ -202,7 +202,7 @@ function GuestExam({ classes, subjects, theme, onToggleTheme, onBack }) {
       const data = await request(`/public/exam/${encodeURIComponent(selectedSubject)}?class=${selectedClass}`);
       if (!data.questions.length) throw new Error('No questions are available.');
       setExam(data.questions); setAnswers({}); setIndex(0); setResult(null); setReview([]); setView('exam');
-    } catch(err) {
+    } catch (err) {
       setError(err.message);
     } finally {
       setLoading(false);
@@ -213,15 +213,15 @@ function GuestExam({ classes, subjects, theme, onToggleTheme, onBack }) {
     setLoading(true); setError('');
     try {
       const data = await request('/public/exam/submit', {
-        method:'POST',
-        body:JSON.stringify({
-          subject:selectedSubject,
-          class:Number(selectedClass),
-          answers:exam.map((question,questionIndex) => ({ questionId:question.id, selected:answers[questionIndex] || '' }))
+        method: 'POST',
+        body: JSON.stringify({
+          subject: selectedSubject,
+          class: Number(selectedClass),
+          answers: exam.map((question, questionIndex) => ({ questionId: question.id, selected: answers[questionIndex] || '' }))
         })
       });
       setResult(data.result); setReview(data.review || []); setView('result');
-    } catch(err) {
+    } catch (err) {
       setError(err.message);
     } finally {
       setLoading(false);
@@ -231,7 +231,7 @@ function GuestExam({ classes, subjects, theme, onToggleTheme, onBack }) {
   return <main className="guest-page">
     <header className={`landing-header${headerScrolled ? ' landing-header-scrolled' : ''}${headerHidden ? ' header-hidden' : ''}`}>
       <button type="button" className="guest-back guest-brand" onClick={onBack}><span className="guest-brand-arrow">←</span><img src={olympiaBeeLogo} alt="" /><span>OlympiaBee</span></button>
-      <div className="landing-header-actions"><ThemeToggle theme={theme} onToggle={onToggleTheme}/></div>
+      <div className="landing-header-actions"><ThemeToggle theme={theme} onToggle={onToggleTheme} /></div>
     </header>
     <section className="guest-content">
       {view === 'selection' && <>
@@ -240,7 +240,7 @@ function GuestExam({ classes, subjects, theme, onToggleTheme, onBack }) {
         <p className="muted">Choose a class and subject. You will see the result immediately after submission.</p>
         <div className="guest-selection">
           <label>Class
-            <select value={selectedClass} onChange={event => {setSelectedClass(event.target.value);setSelectedSubject('');}}>
+            <select value={selectedClass} onChange={event => { setSelectedClass(event.target.value); setSelectedSubject(''); }}>
               <option value="">Select class</option>
               {classes.map(classNumber => <option key={classNumber} value={classNumber}>Class {classNumber}</option>)}
             </select>
@@ -262,11 +262,11 @@ function GuestExam({ classes, subjects, theme, onToggleTheme, onBack }) {
         <div className="exam-header">
           <div><div className="eyebrow">{selectedSubject.toUpperCase()} · CLASS {selectedClass}</div><h1>Question {index + 1}<span className="muted"> / {exam.length}</span></h1></div>
         </div>
-        <div className="progress"><span style={{width:`${((index + 1) / exam.length) * 100}%`}}/></div>
+        <div className="progress"><span style={{ width: `${((index + 1) / exam.length) * 100}%` }} /></div>
         <div className="question-card">
           <div className="question-meta"><span>QUESTION {index + 1}</span><span>{exam[index].marks || 1} mark(s)</span></div>
           <h2>{exam[index].question}</h2>
-          <div className="options">{LETTERS.map(letter => <button type="button" key={letter} className={`option ${answers[index] === letter ? 'selected' : ''}`} onClick={() => setAnswers(previous => ({...previous,[index]:letter}))}>
+          <div className="options">{LETTERS.map(letter => <button type="button" key={letter} className={`option ${answers[index] === letter ? 'selected' : ''}`} onClick={() => setAnswers(previous => ({ ...previous, [index]: letter }))}>
             <span className="letter">{letter}</span><span>{exam[index].options[letter]}</span>{answers[index] === letter && <b>✓</b>}
           </button>)}</div>
         </div>
@@ -278,7 +278,7 @@ function GuestExam({ classes, subjects, theme, onToggleTheme, onBack }) {
             ? <button className="primary" onClick={() => setIndex(value => value + 1)}>Next →</button>
             : <button className="primary" disabled={loading} onClick={submitExam}>{loading ? 'Checking…' : 'Submit & see result'}</button>}
         </div>
-        <div className="question-dots">{exam.map((_,dotIndex) => <button type="button" key={dotIndex} className={`${index === dotIndex ? 'active' : ''} ${answers[dotIndex] ? 'done' : ''}`} onClick={() => setIndex(dotIndex)}>{dotIndex + 1}</button>)}</div>
+        <div className="question-dots">{exam.map((_, dotIndex) => <button type="button" key={dotIndex} className={`${index === dotIndex ? 'active' : ''} ${answers[dotIndex] ? 'done' : ''}`} onClick={() => setIndex(dotIndex)}>{dotIndex + 1}</button>)}</div>
       </>}
 
       {view === 'result' && result && <div className="guest-result">
@@ -293,14 +293,14 @@ function GuestExam({ classes, subjects, theme, onToggleTheme, onBack }) {
         </div>
         {review.length > 0 && <section className="answer-review">
           <h2>Review incorrect answers</h2>
-          {review.map((item,reviewIndex) => <article className="answer-review-item" key={`${reviewIndex}-${item.question}`}>
+          {review.map((item, reviewIndex) => <article className="answer-review-item" key={`${reviewIndex}-${item.question}`}>
             <h3>{reviewIndex + 1}. {item.question}</h3>
             <p className="review-your-answer">Your answer: {item.yourAnswer}</p>
             <p className="review-correct-answer">Correct answer: {item.correctAnswer}</p>
           </article>)}
         </section>}
         <div className="guest-result-actions">
-          <button className="secondary" onClick={() => {setView('selection');setExam([]);setAnswers({});setResult(null);setReview([]);}}>Try another exam</button>
+          <button className="secondary" onClick={() => { setView('selection'); setExam([]); setAnswers({}); setResult(null); setReview([]); }}>Try another exam</button>
           <button className="primary" onClick={onBack}>Back to portal</button>
         </div>
       </div>}
@@ -315,7 +315,7 @@ function Landing({ classes, selectedClass, onClassChange, subjects, selectedSubj
   return <main className="landing-page">
     <header className={`landing-header${headerScrolled ? ' landing-header-scrolled' : ''}${headerHidden ? ' header-hidden' : ''}`}>
       <BrandLogo />
-      <div className="landing-header-actions"><button type="button" className="guest-entry" onClick={onGuest}>Guest exam</button><ThemeToggle theme={theme} onToggle={onToggleTheme}/></div>
+      <div className="landing-header-actions"><button type="button" className="guest-entry" onClick={onGuest}>Guest exam</button><ThemeToggle theme={theme} onToggle={onToggleTheme} /></div>
     </header>
     <section className="landing-content">
       <div className="landing-copy">
@@ -329,21 +329,21 @@ function Landing({ classes, selectedClass, onClassChange, subjects, selectedSubj
         <h2>Select your exam</h2>
         <p className="muted">Choose a class and subject. You’ll sign in before entering the exam.</p>
         <label>Class
-          <select value={selectedClass} onChange={e=>onClassChange(e.target.value)} disabled={loading || classes.length===0}>
+          <select value={selectedClass} onChange={e => onClassChange(e.target.value)} disabled={loading || classes.length === 0}>
             <option value="">Select class</option>
-            {classes.map(classNumber=><option key={classNumber} value={classNumber}>Class {classNumber}</option>)}
+            {classes.map(classNumber => <option key={classNumber} value={classNumber}>Class {classNumber}</option>)}
           </select>
         </label>
         <label>Subject
-          <select value={selectedSubject} onChange={e=>onSubjectChange(e.target.value)} disabled={!selectedClass || subjects.length===0}>
+          <select value={selectedSubject} onChange={e => onSubjectChange(e.target.value)} disabled={!selectedClass || subjects.length === 0}>
             <option value="">Select subject</option>
-            {subjects.map(item=><option key={item.subject} value={item.subject}>{item.subject}</option>)}
+            {subjects.map(item => <option key={item.subject} value={item.subject}>{item.subject}</option>)}
           </select>
         </label>
         {error && <div className="error">{error}</div>}
         {classesError && <div className="error" role="alert">{classesError}<button className="secondary retry-button" type="button" onClick={onRetryClasses}>Retry</button></div>}
-        {!loading && !classesError && classes.length===0 && <p className="landing-help">Add a Class column to questions.xlsx and enter a class number (1–10) for each question.</p>}
-        {selectedClass && subjects.length===0 && !loading && !classesError && <p className="landing-help">No subjects are available for this class yet.</p>}
+        {!loading && !classesError && classes.length === 0 && <p className="landing-help">Add a Class column to questions.xlsx and enter a class number (1–10) for each question.</p>}
+        {selectedClass && subjects.length === 0 && !loading && !classesError && <p className="landing-help">No subjects are available for this class yet.</p>}
         <button className="primary full" disabled={!selectedClass || !selectedSubject} onClick={onContinue}>Continue to login →</button>
         <button type="button" className="guest-practice-link" onClick={onGuest}>Take a guest exam without login →</button>
         <div className="landing-summary">
@@ -357,36 +357,36 @@ function Landing({ classes, selectedClass, onClassChange, subjects, selectedSubj
         </div>
       </div>
     </section>
-    <footer>OLYMPIQ · STUDENT EXAMINATION PORTAL</footer>
+    <footer><span style={{ fontWeight: 'bold' }}>OlympiaBee</span> · STUDENT EXAMINATION PORTAL</footer>
   </main>;
 }
 
 function App() {
   const { headerScrolled, headerHidden } = useHeaderScrolled();
-  const [theme,setTheme] = useState(()=>localStorage.getItem('examly_theme') === 'dark' ? 'dark' : 'light');
-  const [student,setStudent] = useState(null);
-  const [showAuth,setShowAuth] = useState(false);
-  const [showGuest,setShowGuest] = useState(false);
-  const [classes,setClasses] = useState([]);
-  const [selectedClass,setSelectedClass] = useState('');
-  const [selectedLandingSubject,setSelectedLandingSubject] = useState('');
-  const [subjects,setSubjects] = useState([]);
-  const [subjectPoints,setSubjectPoints] = useState([]);
-  const [view,setView] = useState('subjects');
-  const [subject,setSubject] = useState('');
-  const [exam,setExam] = useState([]);
-  const [answers,setAnswers] = useState({});
-  const [index,setIndex] = useState(0);
-  const [minutes,setMinutes] = useState(15);
-  const [seconds,setSeconds] = useState(0);
-  const [result,setResult] = useState(null);
-  const [review,setReview] = useState([]);
-  const [loading,setLoading] = useState(true);
-  const [classesLoading,setClassesLoading] = useState(true);
-  const [classesAttempt,setClassesAttempt] = useState(1);
-  const [classesError,setClassesError] = useState('');
-  const [error,setError] = useState('');
-  const [submitting,setSubmitting] = useState(false);
+  const [theme, setTheme] = useState(() => localStorage.getItem('examly_theme') === 'dark' ? 'dark' : 'light');
+  const [student, setStudent] = useState(null);
+  const [showAuth, setShowAuth] = useState(false);
+  const [showGuest, setShowGuest] = useState(false);
+  const [classes, setClasses] = useState([]);
+  const [selectedClass, setSelectedClass] = useState('');
+  const [selectedLandingSubject, setSelectedLandingSubject] = useState('');
+  const [subjects, setSubjects] = useState([]);
+  const [subjectPoints, setSubjectPoints] = useState([]);
+  const [view, setView] = useState('subjects');
+  const [subject, setSubject] = useState('');
+  const [exam, setExam] = useState([]);
+  const [answers, setAnswers] = useState({});
+  const [index, setIndex] = useState(0);
+  const [minutes, setMinutes] = useState(15);
+  const [seconds, setSeconds] = useState(0);
+  const [result, setResult] = useState(null);
+  const [review, setReview] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [classesLoading, setClassesLoading] = useState(true);
+  const [classesAttempt, setClassesAttempt] = useState(1);
+  const [classesError, setClassesError] = useState('');
+  const [error, setError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
   const submissionStarted = useRef(false);
   const deadline = useRef(null);
   const deadlineAlertShown = useRef(false);
@@ -440,13 +440,13 @@ function App() {
     try {
       const [subjectData, dashboardData] = await Promise.all([
         request(`/subjects?class=${selectedClass}`),
-        student ? request(`/dashboard?class=${selectedClass}`) : Promise.resolve({ subjects:[] })
+        student ? request(`/dashboard?class=${selectedClass}`) : Promise.resolve({ subjects: [] })
       ]);
       setSubjects(subjectData.subjects);
       setSubjectPoints(dashboardData.subjects || []);
       setSelectedLandingSubject(current => subjectData.subjects.some(item => item.subject === current) ? current : '');
     }
-    catch(err) { setError(err.message); }
+    catch (err) { setError(err.message); }
     finally { setLoading(false); }
   }
 
@@ -463,7 +463,7 @@ function App() {
           : String(data.classes[0] || ''));
         setClassesLoading(false);
         return;
-      } catch(err) {
+      } catch (err) {
         const retryable = !err.status || err.status === 429 || err.status >= 500;
         if (!retryable || attempt === CLASS_LOAD_MAX_ATTEMPTS) {
           setClassesError(err.message);
@@ -478,7 +478,7 @@ function App() {
   useEffect(() => {
     const token = localStorage.getItem('examly_token');
     if (!token) { setLoading(false); return; }
-    request('/me').then(data=>setStudent(data.student)).catch(()=>localStorage.removeItem('examly_token')).finally(()=>setLoading(false));
+    request('/me').then(data => setStudent(data.student)).catch(() => localStorage.removeItem('examly_token')).finally(() => setLoading(false));
   }, []);
 
   useEffect(() => { loadClasses(); }, []);
@@ -494,7 +494,7 @@ function App() {
       deadlineAlertShown.current = false;
       setSubject(name); setExam(data.questions); setAnswers({}); setIndex(0); setResult(null); setReview([]);
       setMinutes(data.durationMinutes || 5); setSeconds(0); setView('instructions');
-    } catch(err) { setError(err.message); }
+    } catch (err) { setError(err.message); }
   }
 
   async function submitExam() {
@@ -502,13 +502,15 @@ function App() {
     submissionStarted.current = true;
     setSubmitting(true); setError('');
     try {
-      const data = await request('/exam/submit', { method:'POST', body:JSON.stringify({
-        subject, class:Number(selectedClass), answers: exam.map((q,i)=>({ questionId:q.id, selected:answers[i] || '' }))
-      })});
+      const data = await request('/exam/submit', {
+        method: 'POST', body: JSON.stringify({
+          subject, class: Number(selectedClass), answers: exam.map((q, i) => ({ questionId: q.id, selected: answers[i] || '' }))
+        })
+      });
       setResult(data.result);
       setReview(data.review || []);
       setView('result');
-    } catch(err) {
+    } catch (err) {
       submissionStarted.current = false;
       setError(err.message);
     }
@@ -546,33 +548,33 @@ function App() {
   </div>;
 
   if (!student) return showGuest
-    ? <GuestExam classes={classes} subjects={subjects} theme={theme} onToggleTheme={toggleTheme} onBack={()=>setShowGuest(false)}/>
+    ? <GuestExam classes={classes} subjects={subjects} theme={theme} onToggleTheme={toggleTheme} onBack={() => setShowGuest(false)} />
     : showAuth
-    ? <Auth onLogin={studentData=>{setStudent(studentData);setShowAuth(false);beginExam(selectedLandingSubject);}} onBack={()=>setShowAuth(false)} theme={theme} onToggleTheme={toggleTheme}/>
-    : <Landing
-      classes={classes}
-      selectedClass={selectedClass}
-      onClassChange={value=>{setSelectedClass(value);setSelectedLandingSubject('');setSubjects([]);}}
-      subjects={subjects}
-      selectedSubject={selectedLandingSubject}
-      onSubjectChange={setSelectedLandingSubject}
-      loading={loading}
-      error={error}
-      classesError={classesError}
-      onRetryClasses={loadClasses}
-      onContinue={()=>setShowAuth(true)}
-      onGuest={()=>setShowGuest(true)}
-      theme={theme}
-      onToggleTheme={toggleTheme}
-    />;
+      ? <Auth onLogin={studentData => { setStudent(studentData); setShowAuth(false); beginExam(selectedLandingSubject); }} onBack={() => setShowAuth(false)} theme={theme} onToggleTheme={toggleTheme} />
+      : <Landing
+        classes={classes}
+        selectedClass={selectedClass}
+        onClassChange={value => { setSelectedClass(value); setSelectedLandingSubject(''); setSubjects([]); }}
+        subjects={subjects}
+        selectedSubject={selectedLandingSubject}
+        onSubjectChange={setSelectedLandingSubject}
+        loading={loading}
+        error={error}
+        classesError={classesError}
+        onRetryClasses={loadClasses}
+        onContinue={() => setShowAuth(true)}
+        onGuest={() => setShowGuest(true)}
+        theme={theme}
+        onToggleTheme={toggleTheme}
+      />;
 
   return <main className="app-shell">
     <header className={`topbar${headerScrolled ? ' topbar-scrolled' : ''}${headerHidden ? ' header-hidden' : ''}`}>
       <BrandLogo />
-      <div className="user-area"><span className="avatar">{student.name?.[0]?.toUpperCase()}</span><span className="student-name">{student.name}</span><ThemeToggle theme={theme} onToggle={toggleTheme}/><button className="logout" onClick={logout}>Logout ↗</button></div>
+      <div className="user-area"><span className="avatar">{student.name?.[0]?.toUpperCase()}</span><span className="student-name">{student.name}</span><ThemeToggle theme={theme} onToggle={toggleTheme} /><button className="logout" onClick={logout}>Logout ↗</button></div>
     </header>
 
-    {error && <div className="global-error">{error}<button onClick={()=>setError('')}>×</button></div>}
+    {error && <div className="global-error">{error}<button onClick={() => setError('')}>×</button></div>}
     {classesError && <div className="global-error" role="alert">{classesError}<button type="button" onClick={loadClasses}>Retry</button></div>}
 
     {view === 'subjects' && <section className="content">
@@ -580,8 +582,8 @@ function App() {
       <h1>Hello, {student.name.split(' ')[0]}.</h1>
       <p className="muted">Choose a class to see its available subjects.</p>
       {classes.length > 0 && <label className="class-picker">Class
-        <select value={selectedClass} onChange={e=>setSelectedClass(e.target.value)}>
-          {classes.map(classNumber=><option key={classNumber} value={classNumber}>Class {classNumber}</option>)}
+        <select value={selectedClass} onChange={e => setSelectedClass(e.target.value)}>
+          {classes.map(classNumber => <option key={classNumber} value={classNumber}>Class {classNumber}</option>)}
         </select>
       </label>}
       <div className="section-head"><h2>Your points by subject</h2><span>Cumulative points</span></div>
@@ -595,14 +597,14 @@ function App() {
       })}</div>}
       <div className="section-head"><h2>Available subjects</h2><span>{subjects.length} subjects</span></div>
       {loading ? <div className="empty">Loading subjects…</div> : classesError ? <div className="empty">Could not load classes. Use Retry above.</div> : classes.length === 0 ? <div className="empty">Add a Class column to questions.xlsx and enter a class number (1–10) for each question. Classes and subjects will appear here automatically.</div> : subjects.length === 0 ? <div className="empty">No subjects found for Class {selectedClass}. Add questions for this class in questions.xlsx.</div> :
-        <div className="subject-grid">{subjects.map((s,i)=><button className="subject-card" key={s.subject} onClick={()=>beginExam(s.subject)}>
-          <span className={`subject-icon c${i%4}`}>{['◈','⌬','✳','∑'][i%4]}</span><strong>{s.subject}</strong><span>{s.count} MCQ questions <b>→</b></span>
+        <div className="subject-grid">{subjects.map((s, i) => <button className="subject-card" key={s.subject} onClick={() => beginExam(s.subject)}>
+          <span className={`subject-icon c${i % 4}`}>{['◈', '⌬', '✳', '∑'][i % 4]}</span><strong>{s.subject}</strong><span>{s.count} MCQ questions <b>→</b></span>
         </button>)}</div>}
       <div className="note">Your exam results are recorded with your student account.</div>
     </section>}
 
     {view === 'instructions' && <section className="content narrow">
-      <button className="back" onClick={()=>setView('subjects')}>← All subjects</button>
+      <button className="back" onClick={() => setView('subjects')}>← All subjects</button>
       <div className="eyebrow">EXAM INSTRUCTIONS</div><h1>{subject}</h1>
       <div className="instruction-card">
         <div className="instruction-line"><span>Questions</span><strong>{exam.length} MCQs</strong></div>
@@ -611,21 +613,21 @@ function App() {
         <div className="instruction-line"><span>Marking</span><strong>As specified per question</strong></div>
       </div>
       <p className="muted small">The timer starts only after you press Start Exam. Your answers will be submitted automatically when the timer reaches zero.</p>
-      <button className="primary full" onClick={()=>setView('exam')}>Start Exam →</button>
+      <button className="primary full" onClick={() => setView('exam')}>Start Exam →</button>
     </section>}
 
     {view === 'exam' && current && <section className="content narrow exam-content">
-      <div className="exam-header"><div><div className="eyebrow">{subject.toUpperCase()}</div><h1>Question {index+1}<span className="muted"> / {exam.length}</span></h1></div>
-        <div className={`timer ${remaining<=60?'urgent':''}`}>◷ {String(minutes).padStart(2,'0')}:{String(seconds).padStart(2,'0')}</div>
+      <div className="exam-header"><div><div className="eyebrow">{subject.toUpperCase()}</div><h1>Question {index + 1}<span className="muted"> / {exam.length}</span></h1></div>
+        <div className={`timer ${remaining <= 60 ? 'urgent' : ''}`}>◷ {String(minutes).padStart(2, '0')}:{String(seconds).padStart(2, '0')}</div>
       </div>
-      <div className="progress"><span style={{width:`${((index+1)/exam.length)*100}%`}}/></div>
+      <div className="progress"><span style={{ width: `${((index + 1) / exam.length) * 100}%` }} /></div>
       <div className="question-card">
-        <div className="question-meta"><span>QUESTION {index+1}</span><span>{current.marks} mark(s)</span></div>
+        <div className="question-meta"><span>QUESTION {index + 1}</span><span>{current.marks} mark(s)</span></div>
         <h2>{current.question}</h2>
-        <div className="options">{LETTERS.map(letter=><button key={letter} className={`option ${answers[index]===letter?'selected':''}`} onClick={()=>setAnswers(prev=>({...prev,[index]:letter}))}><span className="letter">{letter}</span><span>{current.options[letter]}</span>{answers[index]===letter&&<b>✓</b>}</button>)}</div>
+        <div className="options">{LETTERS.map(letter => <button key={letter} className={`option ${answers[index] === letter ? 'selected' : ''}`} onClick={() => setAnswers(prev => ({ ...prev, [index]: letter }))}><span className="letter">{letter}</span><span>{current.options[letter]}</span>{answers[index] === letter && <b>✓</b>}</button>)}</div>
       </div>
-      <div className="exam-controls"><button className="secondary" disabled={index===0} onClick={()=>setIndex(i=>i-1)}>← Previous</button><span>{answered} of {exam.length} answered</span>{index<exam.length-1?<button className="primary" onClick={()=>setIndex(i=>i+1)}>Next →</button>:<button className="primary" disabled={submitting} onClick={()=>{if(confirm('Submit your exam?'))submitExam()}}>Submit exam</button>}</div>
-      <div className="question-dots">{exam.map((_,i)=><button key={i} className={`${index===i?'active':''} ${answers[i]?'done':''}`} onClick={()=>setIndex(i)}>{i+1}</button>)}</div>
+      <div className="exam-controls"><button className="secondary" disabled={index === 0} onClick={() => setIndex(i => i - 1)}>← Previous</button><span>{answered} of {exam.length} answered</span>{index < exam.length - 1 ? <button className="primary" onClick={() => setIndex(i => i + 1)}>Next →</button> : <button className="primary" disabled={submitting} onClick={() => { if (confirm('Submit your exam?')) submitExam() }}>Submit exam</button>}</div>
+      <div className="question-dots">{exam.map((_, i) => <button key={i} className={`${index === i ? 'active' : ''} ${answers[i] ? 'done' : ''}`} onClick={() => setIndex(i)}>{i + 1}</button>)}</div>
     </section>}
 
     {view === 'result' && result && <section className="content narrow result-content">
@@ -635,16 +637,16 @@ function App() {
       </div>
       {review.length > 0 && <section className="answer-review">
         <h2>Review incorrect answers</h2>
-        {review.map((item,i)=><article className="answer-review-item" key={`${i}-${item.question}`}>
-          <h3>{i+1}. {item.question}</h3>
+        {review.map((item, i) => <article className="answer-review-item" key={`${i}-${item.question}`}>
+          <h3>{i + 1}. {item.question}</h3>
           <p className="review-your-answer">Your answer: {item.yourAnswer}</p>
           <p className="review-correct-answer">Correct answer: {item.correctAnswer}</p>
         </article>)}
       </section>}
       <p className="muted small">Your result has been saved to the administrator's results Excel file.</p>
-      <button className="primary full" onClick={()=>{setView('subjects');setExam([]);setAnswers({});setResult(null);setReview([]);loadSubjects();}}>Back to dashboard</button>
+      <button className="primary full" onClick={() => { setView('subjects'); setExam([]); setAnswers({}); setResult(null); setReview([]); loadSubjects(); }}>Back to dashboard</button>
     </section>}
-    <footer>OLYMPIQ · STUDENT EXAMINATION PORTAL</footer>
+    <footer><span style={{ fontWeight: 'bold' }}>OlympiaBee</span> · STUDENT EXAMINATION PORTAL</footer>
   </main>;
 }
 
