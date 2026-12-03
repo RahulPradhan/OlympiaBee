@@ -164,6 +164,7 @@ function Auth({ onLogin, onBack, theme, onToggleTheme }) {
         </div>
       </div>
     </div>
+    <footer><span style={{ fontWeight: 'bold' }}>OlympiaBee</span> · STUDENT EXAMINATION PORTAL</footer>
   </div>;
 }
 
@@ -305,6 +306,7 @@ function GuestExam({ classes, subjects, theme, onToggleTheme, onBack }) {
         </div>
       </div>}
     </section>
+    <footer><span style={{ fontWeight: 'bold' }}>OlympiaBee</span> · STUDENT EXAMINATION PORTAL</footer>
   </main>;
 }
 

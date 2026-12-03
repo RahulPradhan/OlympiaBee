@@ -49,9 +49,21 @@ body::after {
 
 .auth-page {
   display: grid;
+  grid-template-rows: 1fr auto;
   place-items: center;
   min-height: 100vh;
   padding: 28px 18px;
+}
+
+.auth-page footer {
+  width: min(1160px, 100%);
+  padding: 18px 0 0;
+  text-align: center;
+}
+
+.guest-page footer {
+  padding: 22px 0 18px;
+  text-align: center;
 }
 
 .auth-layout {
@@ -99,7 +111,7 @@ body::after {
   overflow: hidden;
   width: auto;
   max-width: none;
-  border: 1px solid #ffffffcf;
+  border: 0;
   border-radius: 26px 0 0 26px;
   background: #ffffff8a;
   box-shadow: inset 0 1px 0 #ffffffd9, inset 0 -1px 0 #d9edf080;
@@ -545,7 +557,6 @@ html[data-theme="dark"] .auth-layout {
 }
 
 html[data-theme="dark"] .auth-card {
-  border-color: #c5e1ec5c;
   background:
     radial-gradient(ellipse at 0 0, #5ed0e22b, transparent 58%),
     linear-gradient(145deg, #2c61747f, #10232f45 56%, #1d405266);
@@ -555,7 +566,6 @@ html[data-theme="dark"] .auth-card {
 }
 
 html[data-theme="dark"] .auth-illustration {
-  border-left: 1px solid #c5e1ec45;
   background: linear-gradient(145deg, #2c61745e, #17374733);
   backdrop-filter: blur(20px) saturate(170%);
   -webkit-backdrop-filter: blur(20px) saturate(170%);
@@ -563,8 +573,7 @@ html[data-theme="dark"] .auth-illustration {
 
 @media (max-width: 760px) {
   html[data-theme="dark"] .auth-illustration {
-    border-top: 1px solid #c5e1ec2e;
-    border-left: 0;
+    border-top: 0;
   }
 }
 
@@ -591,6 +600,7 @@ html[data-theme="dark"] .app-shell .topbar-scrolled {
 html[data-theme="dark"] .landing-header .logo,
 html[data-theme="dark"] .topbar .logo,
 html[data-theme="dark"] .content h1,
+html[data-theme="dark"] .auth-card .logo,
 html[data-theme="dark"] .auth-card h1,
 html[data-theme="dark"] .landing-copy h1,
 html[data-theme="dark"] .landing-card h2,
@@ -755,9 +765,38 @@ html[data-theme="dark"] .guest-selection {
   border-color: #c5e1ec38;
   background: #10232f99;
   color: #e4edf4;
-  box-shadow: inset 0 1px 0 #ffffff18, 0 15px 34px #020a1070;
   backdrop-filter: blur(22px) saturate(160%);
   -webkit-backdrop-filter: blur(22px) saturate(160%);
+}
+
+html[data-theme="dark"] .auth-layout,
+html[data-theme="dark"] .content,
+html[data-theme="dark"] .landing-card,
+html[data-theme="dark"] .guest-selection,
+html[data-theme="dark"] .guest-page .question-card,
+html[data-theme="dark"] .guest-page .result-card {
+  isolation: isolate;
+  box-shadow: inset 0 1px 0 #ffffff18;
+}
+
+html[data-theme="dark"] .auth-layout::after,
+html[data-theme="dark"] .content::after,
+html[data-theme="dark"] .landing-card::after,
+html[data-theme="dark"] .landing-image-float::after,
+html[data-theme="dark"] .guest-selection::after,
+html[data-theme="dark"] .guest-page .question-card::after,
+html[data-theme="dark"] .guest-page .result-card::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: 9%;
+  bottom: -31px;
+  left: 9%;
+  height: 30px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, #020a10e6, #020a1099 48%, transparent 78%);
+  filter: blur(5px);
+  pointer-events: none;
 }
 
 html[data-theme="dark"] .guest-content > h1,
