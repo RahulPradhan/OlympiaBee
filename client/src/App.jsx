@@ -1,10 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 import './dashboard.css';
-import pencilFlight from './assets/flying-pencil-kids-green.webp';
+import pencilFlight from './assets/flying-pencil-kids-transparent.webp';
+import pencilFlightLight from './assets/flying-pencil-kids-light.webp';
+import olympiaBeeLogo from './assets/logo.png';
 
 
 const API = 'https://olympiabee.onrender.com/api';
 const LETTERS = ['A','B','C','D'];
+const CLASS_LOAD_MAX_ATTEMPTS = 3;
+const HEADER_IDLE_REVEAL_MS = 2200;
+const RAINBOW_HOVER_SELECTOR = '.auth-layout, .content, .landing-card, .guest-selection, .guest-page .question-card, .guest-page .result-card';
 
 async function request(path, options = {}) {
   const token = localStorage.getItem('examly_token');
@@ -13,7 +18,11 @@ async function request(path, options = {}) {
     headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}), ...(options.headers || {}) }
   });
   const data = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(data.error || 'Something went wrong.');
+  if (!response.ok) {
+    const error = new Error(data.error || 'Something went wrong.');
+    error.status = response.status;
+    throw error;
+  }
   return data;
 }
 
@@ -23,6 +32,53 @@ function ThemeToggle({ theme, onToggle }) {
     <span aria-hidden="true">{theme === 'dark' ? '☀' : '☾'}</span>
     <span>{theme === 'dark' ? 'Light' : 'Dark'}</span>
   </button>;
+}
+
+function BrandLogo() {
+  return <div className="logo brand-logo"><img src={olympiaBeeLogo} alt="" /><span>OlympiaBee</span></div>;
+}
+
+function useHeaderScrolled() {
+  const [headerScrolled, setHeaderScrolled] = useState(false);
+  const [headerHidden, setHeaderHidden] = useState(false);
+  const previousScrollY = useRef(0);
+
+  useEffect(() => {
+    let idleTimer;
+    const revealWhenIdle = () => {
+      clearTimeout(idleTimer);
+      if (window.scrollY > 16) {
+        idleTimer = setTimeout(() => setHeaderHidden(false), HEADER_IDLE_REVEAL_MS);
+      }
+    };
+    const updateHeader = () => {
+      const currentScrollY = Math.max(0, window.scrollY);
+      const scrollDelta = currentScrollY - previousScrollY.current;
+      setHeaderScrolled(current => currentScrollY > (current ? 4 : 16));
+      if (currentScrollY <= 16) setHeaderHidden(false);
+      else if (scrollDelta > 6) setHeaderHidden(true);
+      else if (scrollDelta < -6) setHeaderHidden(false);
+      revealWhenIdle();
+      previousScrollY.current = currentScrollY;
+    };
+    previousScrollY.current = window.scrollY;
+    updateHeader();
+    window.addEventListener('scroll', updateHeader, { passive:true });
+    window.addEventListener('pointermove', revealWhenIdle, { passive:true });
+    window.addEventListener('pointerdown', revealWhenIdle, { passive:true });
+    window.addEventListener('touchstart', revealWhenIdle, { passive:true });
+    window.addEventListener('keydown', revealWhenIdle);
+    return () => {
+      clearTimeout(idleTimer);
+      window.removeEventListener('scroll', updateHeader);
+      window.removeEventListener('pointermove', revealWhenIdle);
+      window.removeEventListener('pointerdown', revealWhenIdle);
+      window.removeEventListener('touchstart', revealWhenIdle);
+      window.removeEventListener('keydown', revealWhenIdle);
+    };
+  }, []);
+
+  return { headerScrolled, headerHidden };
 }
 
 function Auth({ onLogin, onBack, theme, onToggleTheme }) {
@@ -77,7 +133,7 @@ function Auth({ onLogin, onBack, theme, onToggleTheme }) {
           <button className="back" onClick={onBack}>← Back to exam selection</button>
           <ThemeToggle theme={theme} onToggle={onToggleTheme}/>
         </div>
-        <div className="logo"><span>O</span>OlympIQ</div>
+        <BrandLogo />
         <div className="eyebrow">STUDENT PORTAL</div>
         <h1>{mode === 'register' ? 'Create your account.' : 'Welcome back.'}</h1>
         <p className="muted">Sign in to access your examinations and results.</p>
@@ -104,7 +160,7 @@ function Auth({ onLogin, onBack, theme, onToggleTheme }) {
       </div>
       <div className="auth-illustration">
         <div className="illustration-frame">
-          <img src={pencilFlight} alt="A boy and a girl flying together on a pencil" />
+          <img src={theme === 'light' ? pencilFlightLight : pencilFlight} alt="A boy and a girl flying together on a pencil" />
         </div>
       </div>
     </div>
@@ -112,6 +168,7 @@ function Auth({ onLogin, onBack, theme, onToggleTheme }) {
 }
 
 function GuestExam({ classes, subjects, theme, onToggleTheme, onBack }) {
+  const { headerScrolled, headerHidden } = useHeaderScrolled();
   const [selectedClass,setSelectedClass] = useState(String(classes[0] || ''));
   const [selectedSubject,setSelectedSubject] = useState('');
   const [availableSubjects,setAvailableSubjects] = useState([]);
@@ -172,9 +229,9 @@ function GuestExam({ classes, subjects, theme, onToggleTheme, onBack }) {
   }
 
   return <main className="guest-page">
-    <header className="landing-header">
-      <button type="button" className="guest-back" onClick={onBack}>← OlympIQ</button>
-      <div className="landing-header-actions"><span>GUEST EXAM</span><ThemeToggle theme={theme} onToggle={onToggleTheme}/></div>
+    <header className={`landing-header${headerScrolled ? ' landing-header-scrolled' : ''}${headerHidden ? ' header-hidden' : ''}`}>
+      <button type="button" className="guest-back guest-brand" onClick={onBack}><span className="guest-brand-arrow">←</span><img src={olympiaBeeLogo} alt="" /><span>OlympiaBee</span></button>
+      <div className="landing-header-actions"><ThemeToggle theme={theme} onToggle={onToggleTheme}/></div>
     </header>
     <section className="guest-content">
       {view === 'selection' && <>
@@ -251,19 +308,21 @@ function GuestExam({ classes, subjects, theme, onToggleTheme, onBack }) {
   </main>;
 }
 
-function Landing({ classes, selectedClass, onClassChange, subjects, selectedSubject, onSubjectChange, loading, error, onContinue, onGuest, theme, onToggleTheme }) {
+function Landing({ classes, selectedClass, onClassChange, subjects, selectedSubject, onSubjectChange, loading, error, classesError, onRetryClasses, onContinue, onGuest, theme, onToggleTheme }) {
   const selectedSubjectInfo = subjects.find(item => item.subject === selectedSubject);
+  const { headerScrolled, headerHidden } = useHeaderScrolled();
+
   return <main className="landing-page">
-    <header className="landing-header">
-      <div className="logo"><span>O</span> OlympIQ</div>
-      <div className="landing-header-actions"><button type="button" className="guest-entry" onClick={onGuest}>Guest exam</button><span>STUDENT PORTAL</span><ThemeToggle theme={theme} onToggle={onToggleTheme}/></div>
+    <header className={`landing-header${headerScrolled ? ' landing-header-scrolled' : ''}${headerHidden ? ' header-hidden' : ''}`}>
+      <BrandLogo />
+      <div className="landing-header-actions"><button type="button" className="guest-entry" onClick={onGuest}>Guest exam</button><ThemeToggle theme={theme} onToggle={onToggleTheme}/></div>
     </header>
     <section className="landing-content">
       <div className="landing-copy">
         <div className="eyebrow">LEARN · PRACTICE · EXCEL</div>
         <h1>Your next achievement starts here.</h1>
         <p className="muted">Choose your class and subject to get started with your examination.</p>
-        <div className="landing-image-float"><img src={pencilFlight} alt="Students flying together on a pencil" /></div>
+        <div className="landing-image-float"><img src={theme === 'light' ? pencilFlightLight : pencilFlight} alt="Students flying together on a pencil" /></div>
       </div>
       <div className="landing-card">
         <div className="eyebrow">START AN EXAM</div>
@@ -282,8 +341,9 @@ function Landing({ classes, selectedClass, onClassChange, subjects, selectedSubj
           </select>
         </label>
         {error && <div className="error">{error}</div>}
-        {!loading && classes.length===0 && <p className="landing-help">Add a Class column to questions.xlsx and enter a class number (1–10) for each question.</p>}
-        {selectedClass && subjects.length===0 && !loading && <p className="landing-help">No subjects are available for this class yet.</p>}
+        {classesError && <div className="error" role="alert">{classesError}<button className="secondary retry-button" type="button" onClick={onRetryClasses}>Retry</button></div>}
+        {!loading && !classesError && classes.length===0 && <p className="landing-help">Add a Class column to questions.xlsx and enter a class number (1–10) for each question.</p>}
+        {selectedClass && subjects.length===0 && !loading && !classesError && <p className="landing-help">No subjects are available for this class yet.</p>}
         <button className="primary full" disabled={!selectedClass || !selectedSubject} onClick={onContinue}>Continue to login →</button>
         <button type="button" className="guest-practice-link" onClick={onGuest}>Take a guest exam without login →</button>
         <div className="landing-summary">
@@ -302,6 +362,7 @@ function Landing({ classes, selectedClass, onClassChange, subjects, selectedSubj
 }
 
 function App() {
+  const { headerScrolled, headerHidden } = useHeaderScrolled();
   const [theme,setTheme] = useState(()=>localStorage.getItem('examly_theme') === 'dark' ? 'dark' : 'light');
   const [student,setStudent] = useState(null);
   const [showAuth,setShowAuth] = useState(false);
@@ -321,6 +382,9 @@ function App() {
   const [result,setResult] = useState(null);
   const [review,setReview] = useState([]);
   const [loading,setLoading] = useState(true);
+  const [classesLoading,setClassesLoading] = useState(true);
+  const [classesAttempt,setClassesAttempt] = useState(1);
+  const [classesError,setClassesError] = useState('');
   const [error,setError] = useState('');
   const [submitting,setSubmitting] = useState(false);
   const submissionStarted = useRef(false);
@@ -335,6 +399,36 @@ function App() {
     document.documentElement.dataset.theme = theme;
     localStorage.setItem('examly_theme', theme);
   }, [theme]);
+
+  useEffect(() => {
+    const updateRainbowBorder = event => {
+      if (!(event.target instanceof Element)) return;
+      let element = event.target;
+      while (element) {
+        if (element.matches(RAINBOW_HOVER_SELECTOR)) {
+          const rect = element.getBoundingClientRect();
+          if (rect.width && rect.height) {
+            const x = Math.max(0, Math.min(event.clientX - rect.left, rect.width));
+            const y = Math.max(0, Math.min(event.clientY - rect.top, rect.height));
+            const distances = [x, rect.width - x, y, rect.height - y];
+            let edgeX = x;
+            let edgeY = y;
+            const nearestEdge = Math.min(...distances);
+            if (nearestEdge === distances[0]) edgeX = 0;
+            else if (nearestEdge === distances[1]) edgeX = rect.width;
+            else if (nearestEdge === distances[2]) edgeY = 0;
+            else edgeY = rect.height;
+            const angle = (Math.atan2(edgeY - rect.height / 2, edgeX - rect.width / 2) * 180 / Math.PI + 450) % 360;
+            element.style.setProperty('--pointer-angle', `${angle}deg`);
+          }
+        }
+        element = element.parentElement;
+      }
+    };
+
+    document.addEventListener('pointermove', updateRainbowBorder, { passive: true });
+    return () => document.removeEventListener('pointermove', updateRainbowBorder);
+  }, []);
 
   function toggleTheme() {
     setTheme(current => current === 'dark' ? 'light' : 'dark');
@@ -357,15 +451,28 @@ function App() {
   }
 
   async function loadClasses() {
-    setLoading(true); setError('');
-    try {
-      const data = await request('/classes');
-      setClasses(data.classes);
-      setSelectedClass(current => data.classes.some(value => String(value) === current)
-        ? current
-        : String(data.classes[0] || ''));
-    } catch(err) { setError(err.message); }
-    finally { setLoading(false); }
+    setClassesLoading(true);
+    setClassesError('');
+    for (let attempt = 1; attempt <= CLASS_LOAD_MAX_ATTEMPTS; attempt += 1) {
+      setClassesAttempt(attempt);
+      try {
+        const data = await request('/classes');
+        setClasses(data.classes);
+        setSelectedClass(current => data.classes.some(value => String(value) === current)
+          ? current
+          : String(data.classes[0] || ''));
+        setClassesLoading(false);
+        return;
+      } catch(err) {
+        const retryable = !err.status || err.status === 429 || err.status >= 500;
+        if (!retryable || attempt === CLASS_LOAD_MAX_ATTEMPTS) {
+          setClassesError(err.message);
+          setClassesLoading(false);
+          return;
+        }
+        await new Promise(resolve => setTimeout(resolve, attempt * 2000));
+      }
+    }
   }
 
   useEffect(() => {
@@ -432,7 +539,13 @@ function App() {
     setStudent(null); setShowAuth(false); setView('subjects'); setExam([]); setAnswers({}); setResult(null); setReview([]);
   }
 
-  if (!student) return loading ? <div className="loading">Loading Examly…</div> : showGuest
+  if (classesLoading || (!student && loading)) return <div className="loading-screen" role="status" aria-live="polite">
+    <span className="loading-spinner" aria-hidden="true" />
+    <strong>{classesAttempt === 1 ? 'Connecting to the exam server…' : `Waking up the server… retry ${classesAttempt} of ${CLASS_LOAD_MAX_ATTEMPTS}`}</strong>
+    <span>This can take a little longer if the server has been idle.</span>
+  </div>;
+
+  if (!student) return showGuest
     ? <GuestExam classes={classes} subjects={subjects} theme={theme} onToggleTheme={toggleTheme} onBack={()=>setShowGuest(false)}/>
     : showAuth
     ? <Auth onLogin={studentData=>{setStudent(studentData);setShowAuth(false);beginExam(selectedLandingSubject);}} onBack={()=>setShowAuth(false)} theme={theme} onToggleTheme={toggleTheme}/>
@@ -445,6 +558,8 @@ function App() {
       onSubjectChange={setSelectedLandingSubject}
       loading={loading}
       error={error}
+      classesError={classesError}
+      onRetryClasses={loadClasses}
       onContinue={()=>setShowAuth(true)}
       onGuest={()=>setShowGuest(true)}
       theme={theme}
@@ -452,12 +567,13 @@ function App() {
     />;
 
   return <main className="app-shell">
-    <header className="topbar">
-      <div className="logo"><span>O</span> OlympIQ</div>
+    <header className={`topbar${headerScrolled ? ' topbar-scrolled' : ''}${headerHidden ? ' header-hidden' : ''}`}>
+      <BrandLogo />
       <div className="user-area"><span className="avatar">{student.name?.[0]?.toUpperCase()}</span><span className="student-name">{student.name}</span><ThemeToggle theme={theme} onToggle={toggleTheme}/><button className="logout" onClick={logout}>Logout ↗</button></div>
     </header>
 
     {error && <div className="global-error">{error}<button onClick={()=>setError('')}>×</button></div>}
+    {classesError && <div className="global-error" role="alert">{classesError}<button type="button" onClick={loadClasses}>Retry</button></div>}
 
     {view === 'subjects' && <section className="content">
       <div className="eyebrow">YOUR DASHBOARD</div>
@@ -478,7 +594,7 @@ function App() {
         </div>;
       })}</div>}
       <div className="section-head"><h2>Available subjects</h2><span>{subjects.length} subjects</span></div>
-      {loading ? <div className="empty">Loading subjects…</div> : classes.length === 0 ? <div className="empty">Add a Class column to questions.xlsx and enter a class number (1–10) for each question. Classes and subjects will appear here automatically.</div> : subjects.length === 0 ? <div className="empty">No subjects found for Class {selectedClass}. Add questions for this class in questions.xlsx.</div> :
+      {loading ? <div className="empty">Loading subjects…</div> : classesError ? <div className="empty">Could not load classes. Use Retry above.</div> : classes.length === 0 ? <div className="empty">Add a Class column to questions.xlsx and enter a class number (1–10) for each question. Classes and subjects will appear here automatically.</div> : subjects.length === 0 ? <div className="empty">No subjects found for Class {selectedClass}. Add questions for this class in questions.xlsx.</div> :
         <div className="subject-grid">{subjects.map((s,i)=><button className="subject-card" key={s.subject} onClick={()=>beginExam(s.subject)}>
           <span className={`subject-icon c${i%4}`}>{['◈','⌬','✳','∑'][i%4]}</span><strong>{s.subject}</strong><span>{s.count} MCQ questions <b>→</b></span>
         </button>)}</div>}
