@@ -10,6 +10,23 @@ const LETTERS = ['A', 'B', 'C', 'D'];
 const CLASS_LOAD_MAX_ATTEMPTS = 3;
 const HEADER_IDLE_REVEAL_MS = 2200;
 const RAINBOW_HOVER_SELECTOR = '.auth-layout, .content, .landing-card, .guest-selection, .guest-page .question-card, .guest-page .result-card';
+const CONFETTI_COLORS = ['#e85d4a', '#f4c542', '#4b9fe1', '#49b583', '#cf4e88', '#8e6bd1', '#f18b3b'];
+
+function ConfettiCelebration() {
+  return <div className="confetti-celebration" aria-hidden="true">
+    {Array.from({ length: 64 }, (_, index) => <span key={index} className="confetti-piece" style={{
+      left: `${(index * 37 + 7) % 100}%`,
+      width: `${5 + (index * 3) % 6}px`,
+      height: `${8 + (index * 7) % 7}px`,
+      backgroundColor: CONFETTI_COLORS[index % CONFETTI_COLORS.length],
+      borderRadius: index % 4 === 0 ? '50%' : '2px',
+      animationDelay: `${(index % 8) * 0.07}s`,
+      animationDuration: `${3.2 + (index % 6) * 0.2}s`,
+      '--confetti-drift': `${(index * 31) % 161 - 80}px`,
+      '--confetti-spin': `${360 + (index * 71) % 720}deg`
+    }} />)}
+  </div>;
+}
 
 async function request(path, options = {}) {
   const token = localStorage.getItem('examly_token');
@@ -241,16 +258,22 @@ function GuestExam({ classes, subjects, theme, onToggleTheme, onBack }) {
         <p className="muted">Choose a class and subject. You will see the result immediately after submission.</p>
         <div className="guest-selection">
           <label>Class
-            <select value={selectedClass} onChange={event => { setSelectedClass(event.target.value); setSelectedSubject(''); }}>
-              <option value="">Select class</option>
-              {classes.map(classNumber => <option key={classNumber} value={classNumber}>Class {classNumber}</option>)}
-            </select>
+            <span className="select-control">
+              <select value={selectedClass} onChange={event => { setSelectedClass(event.target.value); setSelectedSubject(''); }}>
+                <option value="">Select class</option>
+                {classes.map(classNumber => <option key={classNumber} value={classNumber}>Class {classNumber}</option>)}
+              </select>
+              <span className="select-control-arrow" aria-hidden="true" />
+            </span>
           </label>
           <label>Subject
-            <select value={selectedSubject} onChange={event => setSelectedSubject(event.target.value)} disabled={loading || !selectedClass}>
-              <option value="">Select subject</option>
-              {availableSubjects.map(item => <option key={item.subject} value={item.subject}>{item.subject}</option>)}
-            </select>
+            <span className="select-control">
+              <select value={selectedSubject} onChange={event => setSelectedSubject(event.target.value)} disabled={loading || !selectedClass}>
+                <option value="">Select subject</option>
+                {availableSubjects.map(item => <option key={item.subject} value={item.subject}>{item.subject}</option>)}
+              </select>
+              <span className="select-control-arrow" aria-hidden="true" />
+            </span>
           </label>
           {error && <div className="error">{error}</div>}
           <button className="primary full" disabled={!selectedClass || !selectedSubject || loading} onClick={startExam}>
@@ -283,6 +306,7 @@ function GuestExam({ classes, subjects, theme, onToggleTheme, onBack }) {
       </>}
 
       {view === 'result' && result && <div className="guest-result">
+        {result.percentage >= 80 && result.percentage <= 100 && <ConfettiCelebration />}
         <div className="result-icon">✓</div>
         <div className="eyebrow">GUEST EXAM COMPLETE</div>
         <h1>{result.percentage >= 60 ? 'Nice work!' : 'Keep practicing!'}</h1>
@@ -331,16 +355,22 @@ function Landing({ classes, selectedClass, onClassChange, subjects, selectedSubj
         <h2>Select your exam</h2>
         <p className="muted">Choose a class and subject. You’ll sign in before entering the exam.</p>
         <label>Class
-          <select value={selectedClass} onChange={e => onClassChange(e.target.value)} disabled={loading || classes.length === 0}>
-            <option value="">Select class</option>
-            {classes.map(classNumber => <option key={classNumber} value={classNumber}>Class {classNumber}</option>)}
-          </select>
+          <span className="select-control">
+            <select value={selectedClass} onChange={e => onClassChange(e.target.value)} disabled={loading || classes.length === 0}>
+              <option value="">Select class</option>
+              {classes.map(classNumber => <option key={classNumber} value={classNumber}>Class {classNumber}</option>)}
+            </select>
+            <span className="select-control-arrow" aria-hidden="true" />
+          </span>
         </label>
         <label>Subject
-          <select value={selectedSubject} onChange={e => onSubjectChange(e.target.value)} disabled={!selectedClass || subjects.length === 0}>
-            <option value="">Select subject</option>
-            {subjects.map(item => <option key={item.subject} value={item.subject}>{item.subject}</option>)}
-          </select>
+          <span className="select-control">
+            <select value={selectedSubject} onChange={e => onSubjectChange(e.target.value)} disabled={!selectedClass || subjects.length === 0}>
+              <option value="">Select subject</option>
+              {subjects.map(item => <option key={item.subject} value={item.subject}>{item.subject}</option>)}
+            </select>
+            <span className="select-control-arrow" aria-hidden="true" />
+          </span>
         </label>
         {error && <div className="error">{error}</div>}
         {classesError && <div className="error" role="alert">{classesError}<button className="secondary retry-button" type="button" onClick={onRetryClasses}>Retry</button></div>}
@@ -584,9 +614,12 @@ function App() {
       <h1>Hello, {student.name.split(' ')[0]}.</h1>
       <p className="muted">Choose a class to see its available subjects.</p>
       {classes.length > 0 && <label className="class-picker">Class
-        <select value={selectedClass} onChange={e => setSelectedClass(e.target.value)}>
-          {classes.map(classNumber => <option key={classNumber} value={classNumber}>Class {classNumber}</option>)}
-        </select>
+        <span className="select-control">
+          <select value={selectedClass} onChange={e => setSelectedClass(e.target.value)}>
+            {classes.map(classNumber => <option key={classNumber} value={classNumber}>Class {classNumber}</option>)}
+          </select>
+          <span className="select-control-arrow" aria-hidden="true" />
+        </span>
       </label>}
       <div className="section-head"><h2>Your points by subject</h2><span>Cumulative points</span></div>
       {subjects.length > 0 && <div className="points-grid">{subjects.map(s => {
@@ -633,6 +666,7 @@ function App() {
     </section>}
 
     {view === 'result' && result && <section className="content narrow result-content">
+      {result.percentage >= 80 && result.percentage <= 100 && <ConfettiCelebration />}
       <div className="result-icon">✓</div><div className="eyebrow">EXAM SUBMITTED</div><h1>Well done, {student.name.split(' ')[0]}.</h1>
       <div className="result-card"><div className="grade">{result.grade}</div><div className="score">{result.marksObtained}<span> / {result.totalMarks}</span></div><p className="muted">Marks obtained</p>
         <div className="result-stats"><div><strong>{result.percentage}%</strong><span>Percentage</span></div><div><strong>{result.correct}</strong><span>Correct</span></div><div><strong>{result.attempted}</strong><span>Attempted</span></div></div>

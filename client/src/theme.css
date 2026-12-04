@@ -667,6 +667,12 @@ html[data-theme="dark"] .auth-card input {
   color: #e4edf4;
 }
 
+html[data-theme="dark"] .landing-card .select-control,
+html[data-theme="dark"] .class-picker .select-control,
+html[data-theme="dark"] .guest-selection .select-control {
+  color: #e4edf4;
+}
+
 html[data-theme="dark"] .landing-card select:disabled {
   background: #162a34;
   color: #849ba7;

@@ -68,6 +68,13 @@
 .guest-selection label{display:grid;gap:8px;font-size:12px;font-weight:700;color:#58655b}
 .guest-selection select{width:100%;border:1px solid #dfe6df;border-radius:9px;padding:12px;background:#fff;color:#3b493f;font:13px 'DM Sans',sans-serif}
 .guest-selection select:disabled{background:#f5f7f4;color:#89938b}
+.select-control{position:relative;display:block;width:100%;color:#3b493f}
+.class-picker .select-control{display:inline-block;width:auto;color:#246c50}
+.landing-card .select-control select,.guest-selection .select-control select,.class-picker .select-control select{-webkit-appearance:none;appearance:none;padding-right:34px}
+.select-control-arrow{position:absolute;top:50%;right:12px;width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-50%) rotate(45deg);transition:transform .18s ease;pointer-events:none}
+.select-control select:open+.select-control-arrow{transform:translateY(-50%) rotate(225deg)}
+.select-control select:disabled+.select-control-arrow{opacity:.5}
+@media(prefers-reduced-motion:reduce){.select-control-arrow{transition:none}}
 .guest-result{text-align:center;margin-top:28px}
 .guest-result-actions{display:flex;justify-content:center;gap:10px;margin-top:18px}
 @media(max-width:800px){.points-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -78,4 +85,8 @@
 .loading-spinner{width:38px;height:38px;border:4px solid #dfe9e1;border-top-color:#246c50;border-radius:50%;animation:loading-spin .8s linear infinite}
 .retry-button{display:block;margin:10px auto 0}
 @keyframes loading-spin{to{transform:rotate(360deg)}}
+.confetti-celebration{position:fixed;inset:0;z-index:1000;overflow:hidden;pointer-events:none}
+.confetti-piece{position:absolute;top:-16px;opacity:0;animation-name:confetti-fall;animation-timing-function:cubic-bezier(.2,.7,.5,1);animation-fill-mode:both}
+@keyframes confetti-fall{8%{opacity:1}100%{transform:translate3d(var(--confetti-drift),105vh,0) rotate(var(--confetti-spin));opacity:0}}
+@media(prefers-reduced-motion:reduce){.confetti-celebration{display:none}}
 @media(prefers-reduced-motion:reduce){.loading-spinner{animation:none}.landing-page .landing-header,.guest-page .landing-header,.app-shell .topbar{transition-duration:.01ms}}
