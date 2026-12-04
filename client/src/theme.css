@@ -259,7 +259,7 @@ body::after {
 .guest-page .landing-header,
 .app-shell .topbar {
   border-color: #ffffffed;
-  background: rgba(255, 255, 255, .64);
+  background: rgba(255, 255, 255, .9);
   box-shadow: inset 0 1px 0 #ffffffed, 0 8px 24px #39799118;
   backdrop-filter: blur(22px) saturate(175%);
   -webkit-backdrop-filter: blur(22px) saturate(175%);
@@ -268,7 +268,7 @@ body::after {
 .landing-page .landing-header-scrolled,
 .guest-page .landing-header-scrolled,
 .app-shell .topbar-scrolled {
-  background: rgba(255, 255, 255, .78);
+  background: rgba(255, 255, 255, .95);
   box-shadow: 0 8px 30px #39799120, inset 0 1px 0 #ffffffed;
   backdrop-filter: blur(24px) saturate(185%);
   -webkit-backdrop-filter: blur(24px) saturate(185%);
