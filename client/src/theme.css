@@ -677,8 +677,18 @@ html[data-theme="dark"] .result-card {
 }
 
 html[data-theme="dark"] .subject-card {
-  border-color: #426d79;
-  background: linear-gradient(145deg, #1a3b49, #172e3b99);
+  border-color: #76d5e547;
+  background:
+    radial-gradient(ellipse at 8% 0%, #5ed0e238, transparent 58%),
+    linear-gradient(145deg, #255466c7, #172e3bbd);
+  box-shadow: inset 0 1px 0 #ffffff38, inset 0 -1px 0 #5ed0e222, 0 12px 28px #020a1055;
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+}
+
+html[data-theme="dark"] .subject-card:hover {
+  border-color: #78d6e5a8;
+  box-shadow: inset 0 1px 0 #ffffff45, 0 14px 30px #020a1066, 0 0 18px #3ab8d522;
 }
 
 html[data-theme="dark"] .subject-card b {
@@ -687,8 +697,14 @@ html[data-theme="dark"] .subject-card b {
 }
 
 html[data-theme="dark"] .points-card {
+  border-color: #76d5e547;
   border-left-color: #5ed0e2;
-  background: linear-gradient(135deg, #183d49, #172e3b99);
+  background:
+    radial-gradient(ellipse at 8% 0%, #5ed0e230, transparent 58%),
+    linear-gradient(135deg, #214b5ac7, #172e3bbd);
+  box-shadow: inset 0 1px 0 #ffffff35, inset 0 -1px 0 #5ed0e21c, 0 10px 24px #020a104d;
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
 }
 
 html[data-theme="dark"] .landing-summary-heading>span,
