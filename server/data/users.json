@@ -4,5 +4,13 @@
     "name": "Rahul Pradhan",
     "email": "pradhanmousumi410@gmail.com",
     "passwordHash": "11d7df308cd550975942080bd1364756:0997e129d0f54ff4bdd900b2a46000a2c8e85399506a6bdade27f3be1178c3bb5899bd11929c0a0247a6e3660d2f17ab9eb718614818d7bfae5f753c6e246ae4"
+  },
+  {
+    "id": "ec997ade-b288-4a88-9bb2-576e8841dc57",
+    "name": "Rahul Pradhan",
+    "email": "rhl.pradhan@gmail.com",
+    "mobile": "8017990717",
+    "passwordHash": "c259693285b023b0198c91add4a9e602:9e3940c4eb26ed9d53b126d9bbbcabf31baf45f140adc7832d3d92e1110e66d0f8f4c20213782e053ad4dc3b6aa60dbed0e54196481b2a9d7f9baa4784189431",
+    "registeredAt": "2026-12-04T06:35:03.007Z"
   }
 ]
