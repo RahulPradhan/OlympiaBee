@@ -377,6 +377,9 @@ body::after {
 
 .subject-card {
   padding: 20px;
+  border-color: #cde8ed;
+  background: linear-gradient(145deg, #fff, #f2fafc);
+  box-shadow: 0 8px 20px #316c7a12, inset 0 1px 0 #fff;
 }
 
 .subject-card:hover {
@@ -384,9 +387,32 @@ body::after {
   box-shadow: 0 12px 26px #197d9524, inset 0 1px 0 #fff;
 }
 
+.subject-card>span:last-child {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.subject-card b {
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  margin-left: auto;
+  border-radius: 50%;
+  background: #e5f7fb;
+  color: #158fa9;
+}
+
 .subject-icon {
   background: #e5f7fb;
   color: #158fa9;
+}
+
+.points-card {
+  border-left: 3px solid #55bdc9;
+  background: linear-gradient(135deg, #eaf8f8, #ffffffa8);
+  box-shadow: inset 0 1px 0 #fff;
 }
 
 .points-card strong {
@@ -650,6 +676,21 @@ html[data-theme="dark"] .result-card {
   -webkit-backdrop-filter: blur(16px) saturate(155%);
 }
 
+html[data-theme="dark"] .subject-card {
+  border-color: #426d79;
+  background: linear-gradient(145deg, #1a3b49, #172e3b99);
+}
+
+html[data-theme="dark"] .subject-card b {
+  background: #194553;
+  color: #74d9e8;
+}
+
+html[data-theme="dark"] .points-card {
+  border-left-color: #5ed0e2;
+  background: linear-gradient(135deg, #183d49, #172e3b99);
+}
+
 html[data-theme="dark"] .landing-summary-heading>span,
 html[data-theme="dark"] .subject-icon,
 html[data-theme="dark"] .letter,
@@ -761,6 +802,10 @@ html[data-theme="dark"] .review-your-answer {
 html[data-theme="dark"] .review-correct-answer,
 html[data-theme="dark"] .points-card strong {
   color: #71d5bf;
+}
+
+html[data-theme="dark"] .points-subject {
+  color: #e4edf4;
 }
 
 html[data-theme="dark"] .grade {
