@@ -64,7 +64,7 @@
 .guest-content{max-width:720px;min-height:calc(100vh - 150px);margin:auto;padding:48px 0}
 .guest-content>h1{font:800 clamp(34px,5vw,46px)/1.12 Manrope;letter-spacing:-2px;margin:12px 0;color:#20394e}
 .guest-selection{display:grid;gap:16px;margin-top:28px;padding:24px;background:#ffffffa8;border:1px solid #e6ebe5;border-radius:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.68);isolation:isolate}
-.guest-selection::after{content:"";position:absolute;z-index:-1;right:9%;bottom:-31px;left:9%;height:30px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(23,65,84,.36),rgba(23,65,84,.18) 48%,transparent 78%);filter:blur(5px);pointer-events:none}
+.guest-selection::after{content:"";position:absolute;z-index:-1;right:9%;bottom:-31px;left:9%;height:30px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(23,65,84,.36),rgba(23,65,84,.18) 68%,transparent 78%);filter:blur(5px);pointer-events:none}
 .guest-selection label{display:grid;gap:8px;font-size:12px;font-weight:700;color:#58655b}
 .guest-selection select{width:100%;border:1px solid #dfe6df;border-radius:9px;padding:12px;background:#fff;color:#3b493f;font:13px 'DM Sans',sans-serif}
 .guest-selection select:disabled{background:#f5f7f4;color:#89938b}
