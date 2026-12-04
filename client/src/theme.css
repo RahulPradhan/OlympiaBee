@@ -648,7 +648,7 @@ html[data-theme="dark"] .auth-card,
 html[data-theme="dark"] .content,
 html[data-theme="dark"] .landing-card {
   border-color: #c5e1ec45;
-  background: #10232f59;
+  background: #10232f73;
   color: #e4edf4;
   box-shadow: inset 0 1px 0 #ffffff2b, inset 0 -1px 0 #5ed0e218, 0 15px 34px #020a1080;
   backdrop-filter: blur(18px) saturate(180%);
@@ -657,7 +657,7 @@ html[data-theme="dark"] .landing-card {
 
 html[data-theme="dark"] .content {
   border-color: #c5e1ec55;
-  background: #10232f4d;
+  background: #10232f66;
   box-shadow: inset 0 1px 0 #ffffff2d, inset 0 -1px 0 #5ed0e21a, 0 18px 44px #020a1070;
   backdrop-filter: blur(18px) saturate(180%);
   -webkit-backdrop-filter: blur(18px) saturate(180%);
@@ -665,7 +665,7 @@ html[data-theme="dark"] .content {
 
 html[data-theme="dark"] .auth-layout {
   border-color: #c5e1ec70;
-  background: #10232f33;
+  background: #10232f4d;
   box-shadow: inset 0 1px 0 #ffffff38, inset 0 -1px 0 #5ed0e224, 0 22px 60px #020a1090;
   backdrop-filter: blur(20px) saturate(185%);
   -webkit-backdrop-filter: blur(20px) saturate(185%);
@@ -673,8 +673,8 @@ html[data-theme="dark"] .auth-layout {
 
 html[data-theme="dark"] .auth-card {
   background:
-    radial-gradient(ellipse at 0 0, #5ed0e21c, transparent 58%),
-    linear-gradient(145deg, #2c61744d, #10232f1c 56%, #1d405233);
+    radial-gradient(ellipse at 0 0, #5ed0e230, transparent 58%),
+    linear-gradient(145deg, #2c617466, #10232f30 56%, #1d40524d);
   box-shadow: inset 0 1px 0 #ffffff38, inset 0 -1px 0 #5ed0e22b, 0 12px 30px #020a1040;
   backdrop-filter: blur(16px) saturate(175%);
   -webkit-backdrop-filter: blur(16px) saturate(175%);
@@ -695,7 +695,7 @@ html[data-theme="dark"] .auth-illustration {
 html[data-theme="dark"] .app-shell .topbar,
 html[data-theme="dark"] .landing-header {
   border-color: #c5e1ec48;
-  background: #10232f4d;
+  background: #10232f73;
   color: #e4edf4;
   box-shadow: inset 0 1px 0 #ffffff2b, 0 8px 26px #020a1040;
   backdrop-filter: blur(16px) saturate(180%);
@@ -706,7 +706,7 @@ html[data-theme="dark"] .landing-page .landing-header-scrolled,
 html[data-theme="dark"] .guest-page .landing-header-scrolled,
 html[data-theme="dark"] .app-shell .topbar-scrolled {
   border-bottom-color: #c5e1ec65;
-  background: #10232f59;
+  background: #10232f80;
   box-shadow: 0 8px 30px #020a1070, inset 0 1px 0 #ffffff30;
   backdrop-filter: blur(18px) saturate(190%);
   -webkit-backdrop-filter: blur(18px) saturate(190%);
@@ -760,7 +760,7 @@ html[data-theme="dark"] .result-card {
   border-color: #c5e1ec38;
   background:
     radial-gradient(ellipse at 12% 0%, #5ed0e21c, transparent 58%),
-    linear-gradient(135deg, #22485859, #172e3b66);
+    linear-gradient(135deg, #22485873, #172e3b80);
   color: #e4edf4;
   box-shadow: inset 0 1px 0 #ffffff2e, inset 0 -1px 0 #5ed0e218, 0 10px 24px #020a1055;
   backdrop-filter: blur(14px) saturate(180%);
@@ -771,7 +771,7 @@ html[data-theme="dark"] .subject-card {
   border-color: #76d5e547;
   background:
     radial-gradient(ellipse at 8% 0%, #5ed0e21c, transparent 58%),
-    linear-gradient(145deg, #25546659, #172e3b66);
+    linear-gradient(145deg, #25546673, #172e3b80);
   box-shadow: inset 0 1px 0 #ffffff38, inset 0 -1px 0 #5ed0e222, 0 12px 28px #020a1055;
   backdrop-filter: blur(14px) saturate(180%);
   -webkit-backdrop-filter: blur(14px) saturate(180%);
@@ -792,7 +792,7 @@ html[data-theme="dark"] .points-card {
   border-left-color: #5ed0e2;
   background:
     radial-gradient(ellipse at 8% 0%, #5ed0e218, transparent 58%),
-    linear-gradient(135deg, #214b5a59, #172e3b66);
+    linear-gradient(135deg, #214b5a73, #172e3b80);
   box-shadow: inset 0 1px 0 #ffffff35, inset 0 -1px 0 #5ed0e21c, 0 10px 24px #020a104d;
   backdrop-filter: blur(14px) saturate(180%);
   -webkit-backdrop-filter: blur(14px) saturate(180%);
@@ -811,7 +811,7 @@ html[data-theme="dark"] .landing-card select,
 html[data-theme="dark"] .class-picker select,
 html[data-theme="dark"] .auth-card input {
   border-color: #527483;
-  background: #0d202b70;
+  background: #0d202b8c;
   color: #e4edf4;
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
@@ -836,7 +836,7 @@ html[data-theme="dark"] .class-picker {
 
 html[data-theme="dark"] .option {
   border-color: #c5e1ec50;
-  background: #1737474d;
+  background: #17374766;
   color: #dce8ee;
   box-shadow: inset 0 1px 0 #ffffff25, 0 6px 16px #020a1040;
   backdrop-filter: blur(12px) saturate(175%);
@@ -891,7 +891,7 @@ html[data-theme="dark"] .empty {
   border-color: #c5e1ec50;
   background:
     radial-gradient(ellipse at 12% 0%, #5ed0e218, transparent 58%),
-    linear-gradient(135deg, #21445159, #17313c66);
+    linear-gradient(135deg, #21445173, #17313c80);
   color: #b7cbd4;
   box-shadow: inset 0 1px 0 #ffffff28, 0 8px 20px #020a1040;
   backdrop-filter: blur(14px) saturate(175%);
@@ -930,7 +930,7 @@ html[data-theme="dark"] .guest-selection {
   border-color: #c5e1ec55;
   background:
     radial-gradient(ellipse at 8% 0%, #5ed0e222, transparent 60%),
-    linear-gradient(135deg, #173a4b66, #10232f4d);
+    linear-gradient(135deg, #173a4b80, #10232f66);
   color: #e4edf4;
   box-shadow: inset 0 1px 0 #ffffff2e, inset 0 -1px 0 #5ed0e218, 0 16px 36px #020a1055;
   backdrop-filter: blur(16px) saturate(180%);
@@ -978,7 +978,7 @@ html[data-theme="dark"] .guest-selection label {
 
 html[data-theme="dark"] .guest-selection select {
   border-color: #527483;
-  background: #0d202b70;
+  background: #0d202b8c;
   color: #e4edf4;
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
