@@ -71,11 +71,14 @@ body::after {
   grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
   width: min(1160px, 100%);
   overflow: visible;
-  border: 1px solid #ffffffcf;
+  border: 1px solid #ffffffed;
   border-radius: 26px;
-  background: #ffffff24;
-  box-shadow: 0 20px 60px #24799a24;
-  backdrop-filter: blur(20px) saturate(155%);
+  background:
+    radial-gradient(ellipse at 12% 0%, #ffffffa8, transparent 62%),
+    linear-gradient(145deg, #ffffff80, #e8f8fc59 55%, #ffffff70);
+  box-shadow: inset 0 1px 0 #ffffffed, inset 0 -1px 0 #d9edf080, 0 24px 64px #24799a24;
+  backdrop-filter: blur(24px) saturate(170%);
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
 }
 
 .auth-illustration {
@@ -113,8 +116,10 @@ body::after {
   max-width: none;
   border: 0;
   border-radius: 26px 0 0 26px;
-  background: #ffffff8a;
-  box-shadow: inset 0 1px 0 #ffffffd9, inset 0 -1px 0 #d9edf080;
+  background:
+    radial-gradient(ellipse at 0 0, #ffffffc4, transparent 62%),
+    linear-gradient(145deg, #ffffffd9, #eaf8fbc9 58%, #ffffffb8);
+  box-shadow: inset 0 1px 0 #ffffffed, inset 0 -1px 0 #d9edf099, 0 12px 30px #39799112;
   padding: 20px 42px;
   backdrop-filter: blur(24px) saturate(165%);
 }
@@ -229,30 +234,54 @@ body::after {
 
 .topbar {
   padding: 0 20px;
-  border: 1px solid #ffffffc9;
+  border: 1px solid #ffffffed;
   border-radius: 18px;
-  background: #ffffff52;
-  box-shadow: inset 0 1px 0 #ffffffd9;
-  backdrop-filter: blur(18px) saturate(155%);
+  background: #ffffff80;
+  box-shadow: inset 0 1px 0 #ffffffed, 0 8px 24px #39799114;
+  backdrop-filter: blur(22px) saturate(175%);
+  -webkit-backdrop-filter: blur(22px) saturate(175%);
 }
 
 .landing-header {
-  border: 1px solid #ffffffc9;
+  border: 1px solid #ffffffed;
   border-radius: 18px;
-  background: #ffffff52;
-  box-shadow: inset 0 1px 0 #ffffffd9;
-  backdrop-filter: blur(18px) saturate(155%);
+  background: #ffffff80;
+  box-shadow: inset 0 1px 0 #ffffffed, 0 8px 24px #39799114;
+  backdrop-filter: blur(22px) saturate(175%);
+  -webkit-backdrop-filter: blur(22px) saturate(175%);
 }
 
 .landing-header .logo {
   color: #233e53;
 }
 
+.landing-page .landing-header,
+.guest-page .landing-header,
+.app-shell .topbar {
+  border-color: #ffffffed;
+  background: rgba(255, 255, 255, .64);
+  box-shadow: inset 0 1px 0 #ffffffed, 0 8px 24px #39799118;
+  backdrop-filter: blur(22px) saturate(175%);
+  -webkit-backdrop-filter: blur(22px) saturate(175%);
+}
+
+.landing-page .landing-header-scrolled,
+.guest-page .landing-header-scrolled,
+.app-shell .topbar-scrolled {
+  background: rgba(255, 255, 255, .78);
+  box-shadow: 0 8px 30px #39799120, inset 0 1px 0 #ffffffed;
+  backdrop-filter: blur(24px) saturate(185%);
+  -webkit-backdrop-filter: blur(24px) saturate(185%);
+}
+
 .landing-card {
-  border-color: #ffffffc9;
-  background: #ffffff63;
-  box-shadow: inset 0 1px 0 #ffffffd9, inset 0 -1px 0 #d9edf080;
-  backdrop-filter: blur(22px) saturate(160%);
+  border-color: #ffffffed;
+  background:
+    radial-gradient(ellipse at 8% 0%, #ffffffb8, transparent 58%),
+    linear-gradient(145deg, #ffffffbd, #e8f8fba3 58%, #ffffffa3);
+  box-shadow: inset 0 1px 0 #ffffffed, inset 0 -1px 0 #d9edf099, 0 16px 38px #39799118;
+  backdrop-filter: blur(22px) saturate(175%);
+  -webkit-backdrop-filter: blur(22px) saturate(175%);
   transform: translateY(-6px);
 }
 
@@ -288,30 +317,42 @@ body::after {
 
 .landing-summary-details div,
 .answer-review-item {
-  border-color: #ffffffb8;
-  background: #ffffff66;
-  box-shadow: inset 0 1px 0 #fff, 0 4px 12px #3979910b;
-  backdrop-filter: blur(12px) saturate(150%);
+  border-color: #ffffffd9;
+  background:
+    radial-gradient(ellipse at 8% 0%, #ffffffb8, transparent 60%),
+    linear-gradient(145deg, #ffffffbd, #e9f8fbc2);
+  box-shadow: inset 0 1px 0 #ffffffed, 0 6px 16px #39799112;
+  backdrop-filter: blur(16px) saturate(165%);
+  -webkit-backdrop-filter: blur(16px) saturate(165%);
 }
 
 .landing-summary-heading>span {
+  border: 1px solid #a9d8e1;
+  background: linear-gradient(145deg, #dff5f8, #c4eaf0);
   box-shadow: inset 0 1px 0 #fff, 0 4px 12px #39799112;
   backdrop-filter: blur(12px);
+}
+
+.landing-summary-details div {
+  border-color: #a9d8e1;
+  background: linear-gradient(145deg, #e1f4f8ed, #cceaf0e8);
+  box-shadow: inset 0 1px 0 #ffffffed, 0 8px 18px #3979911f;
 }
 
 .theme-toggle {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  border: 1px solid #ffffffb8;
+  border: 1px solid #ffffffd9;
   border-radius: 999px;
-  background: #ffffff66;
-  box-shadow: inset 0 1px 0 #ffffffc9, 0 4px 10px #39799112;
+  background: linear-gradient(145deg, #ffffffd9, #e8f8fba8);
+  box-shadow: inset 0 1px 0 #ffffffed, 0 5px 14px #39799118;
   padding: 8px 12px;
   color: #426579;
   font: 600 11px 'DM Sans', sans-serif;
   cursor: pointer;
-  backdrop-filter: blur(12px);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
 }
 
 .theme-toggle span:first-child {
@@ -330,23 +371,37 @@ body::after {
 
 .logout {
   border-radius: 999px;
-  border: 1px solid #ffffffb8;
-  background: #ffffff5c;
+  border: 1px solid #ffffffd9;
+  background: linear-gradient(145deg, #ffffffd9, #e8f8fba8);
   padding: 9px 13px;
   color: #168da8;
-  box-shadow: 0 4px 12px #39799112, inset 0 1px 0 #ffffffc9;
-  backdrop-filter: blur(12px);
+  box-shadow: 0 5px 14px #39799118, inset 0 1px 0 #ffffffed;
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
 }
 
 .content,
 .content.narrow {
   margin: 26px auto 0;
-  border: 1px solid #ffffffc9;
+  border: 1px solid #ffffffed;
   border-radius: 24px;
-  background: #ffffff63;
-  box-shadow: 0 18px 44px #3979911c, inset 0 1px 0 #ffffffd9;
+  background:
+    radial-gradient(ellipse at 8% 0%, #ffffffb8, transparent 58%),
+    linear-gradient(145deg, #ffffffa8, #e8f8fc99 58%, #ffffffa3);
+  box-shadow: 0 18px 44px #39799124, inset 0 1px 0 #ffffffed, inset 0 -1px 0 #d9edf080;
   padding: 32px;
-  backdrop-filter: blur(22px) saturate(160%);
+  backdrop-filter: blur(22px) saturate(175%);
+  -webkit-backdrop-filter: blur(22px) saturate(175%);
+}
+
+.guest-selection {
+  border-color: #c6e5ec;
+  background:
+    radial-gradient(ellipse at 8% 0%, #ffffffb8, transparent 60%),
+    linear-gradient(145deg, #ffffffbd, #e8f8fba8);
+  box-shadow: inset 0 1px 0 #ffffffed, inset 0 -1px 0 #d9edf080, 0 14px 32px #39799118;
+  backdrop-filter: blur(22px) saturate(175%);
+  -webkit-backdrop-filter: blur(22px) saturate(175%);
 }
 
 .content h1,
@@ -368,23 +423,28 @@ body::after {
 .instruction-card,
 .question-card,
 .result-card {
-  border-color: #dceef2;
+  border-color: #c6e5ec;
   border-radius: 18px;
-  background: #ffffff66;
-  box-shadow: 0 10px 24px #316c7a12, inset 0 1px 0 #fff;
-  backdrop-filter: blur(16px) saturate(150%);
+  background:
+    radial-gradient(ellipse at 10% 0%, #ffffffb8, transparent 60%),
+    linear-gradient(145deg, #ffffffc4, #eaf8fbc2);
+  box-shadow: 0 10px 24px #316c7a18, inset 0 1px 0 #ffffffed, inset 0 -1px 0 #d9edf080;
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
 }
 
 .subject-card {
   padding: 20px;
-  border-color: #cde8ed;
-  background: linear-gradient(145deg, #fff, #f2fafc);
-  box-shadow: 0 8px 20px #316c7a12, inset 0 1px 0 #fff;
+  border-color: #bfe2e9;
+  background:
+    radial-gradient(ellipse at 8% 0%, #ffffffd9, transparent 60%),
+    linear-gradient(145deg, #ffffffd9, #e8f7fbc9);
+  box-shadow: 0 8px 20px #316c7a18, inset 0 1px 0 #ffffffed;
 }
 
 .subject-card:hover {
-  border-color: #72c6d6;
-  box-shadow: 0 12px 26px #197d9524, inset 0 1px 0 #fff;
+  border-color: #68bfd0;
+  box-shadow: 0 12px 26px #197d9528, inset 0 1px 0 #ffffffed;
 }
 
 .subject-card>span:last-child {
@@ -400,8 +460,9 @@ body::after {
   height: 25px;
   margin-left: auto;
   border-radius: 50%;
-  background: #e5f7fb;
+  background: linear-gradient(145deg, #effcff, #d8f1f5);
   color: #158fa9;
+  box-shadow: inset 0 1px 0 #ffffffed, 0 3px 8px #39799112;
 }
 
 .subject-icon {
@@ -411,8 +472,10 @@ body::after {
 
 .points-card {
   border-left: 3px solid #55bdc9;
-  background: linear-gradient(135deg, #eaf8f8, #ffffffa8);
-  box-shadow: inset 0 1px 0 #fff;
+  background:
+    radial-gradient(ellipse at 8% 0%, #ffffffc4, transparent 60%),
+    linear-gradient(135deg, #dff4f5d9, #ffffffbd);
+  box-shadow: 0 8px 20px #316c7a14, inset 0 1px 0 #ffffffed;
 }
 
 .points-card strong {
@@ -427,39 +490,58 @@ body::after {
 
 .secondary {
   border-radius: 999px;
-  border: 1px solid #ffffffb8;
-  background: #ffffff66;
-  box-shadow: 0 4px 10px #39799112, inset 0 1px 0 #fff;
+  border: 1px solid #ffffffd9;
+  background: linear-gradient(145deg, #ffffffd9, #e7f7faba);
+  box-shadow: 0 5px 14px #39799118, inset 0 1px 0 #ffffffed;
   color: #426579;
-  backdrop-filter: blur(12px);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
 }
 
 .note {
-  border: 1px solid #ffffffb8;
-  background: #e7f8fa88;
+  border: 1px solid #ffffffd9;
+  background:
+    radial-gradient(ellipse at 10% 0%, #ffffffb8, transparent 62%),
+    linear-gradient(135deg, #e3f7f9d9, #ffffffad);
   color: #4a7483;
-  box-shadow: inset 0 1px 0 #ffffffc9;
-  backdrop-filter: blur(12px);
+  box-shadow: inset 0 1px 0 #ffffffed, 0 6px 16px #39799112;
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
 }
 
 .empty {
-  border-color: #b7dfe7;
-  background: #ffffff66;
-  backdrop-filter: blur(12px);
+  border-color: #c6e5ec;
+  background:
+    radial-gradient(ellipse at 10% 0%, #ffffffb8, transparent 60%),
+    linear-gradient(145deg, #ffffffbd, #eaf8fbc2);
+  box-shadow: inset 0 1px 0 #ffffffed, 0 8px 20px #39799112;
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
 }
 
 .option {
-  border-color: #ffffffb8;
+  border-color: #ffffffd9;
   border-radius: 14px;
-  background: #ffffff66;
-  box-shadow: inset 0 1px 0 #fff, 0 4px 12px #3979910b;
-  backdrop-filter: blur(12px);
+  background:
+    radial-gradient(ellipse at 8% 0%, #ffffffbd, transparent 62%),
+    linear-gradient(145deg, #ffffffc4, #eaf8fbc2);
+  box-shadow: inset 0 1px 0 #ffffffed, 0 5px 14px #39799112;
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
 }
 
 .option.selected {
   border-color: #24a5bd;
-  background: #dff7faad;
-  box-shadow: inset 0 1px 0 #fff, 0 4px 12px #24a5bd1a;
+  background: linear-gradient(145deg, #e9fbfded, #cceef3d9);
+  box-shadow: inset 0 1px 0 #ffffffed, 0 6px 16px #24a5bd22;
+}
+
+.landing-card select,
+.guest-selection select,
+.class-picker select {
+  border-color: #c6e5ec;
+  background: linear-gradient(145deg, #ffffffed, #eaf8fbc9);
+  box-shadow: inset 0 1px 0 #ffffffed, 0 4px 10px #3979910b;
 }
 
 .selected .letter {
@@ -546,7 +628,12 @@ html[data-theme="dark"] body {
 }
 
 html[data-theme="dark"] body::before {
-  opacity: .14;
+  height: 100vh;
+  opacity: 1;
+  background:
+    radial-gradient(ellipse 42% 34% at 12% 18%, #2a80934d, transparent 74%),
+    radial-gradient(ellipse 38% 42% at 88% 40%, #397b6238, transparent 76%),
+    radial-gradient(ellipse 48% 30% at 54% 0%, #315c8033, transparent 78%);
 }
 
 html[data-theme="dark"] body::after {
@@ -560,35 +647,37 @@ html[data-theme="dark"] .auth-layout,
 html[data-theme="dark"] .auth-card,
 html[data-theme="dark"] .content,
 html[data-theme="dark"] .landing-card {
-  border-color: #c5e1ec24;
-  background: #10232fc2;
+  border-color: #c5e1ec45;
+  background: #10232f59;
   color: #e4edf4;
-  box-shadow: inset 0 1px 0 #ffffff12, 0 15px 34px #020a10a6;
+  box-shadow: inset 0 1px 0 #ffffff2b, inset 0 -1px 0 #5ed0e218, 0 15px 34px #020a1080;
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
 }
 
 html[data-theme="dark"] .content {
-  border-color: #c5e1ec3b;
-  background: #10232f99;
-  box-shadow: inset 0 1px 0 #ffffff18, 0 18px 44px #020a1070;
-  backdrop-filter: blur(24px) saturate(165%);
-  -webkit-backdrop-filter: blur(24px) saturate(165%);
+  border-color: #c5e1ec55;
+  background: #10232f4d;
+  box-shadow: inset 0 1px 0 #ffffff2d, inset 0 -1px 0 #5ed0e21a, 0 18px 44px #020a1070;
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
 }
 
 html[data-theme="dark"] .auth-layout {
-  border-color: #c5e1ec58;
-  background: #10232f66;
-  box-shadow: inset 0 1px 0 #ffffff2e, 0 22px 60px #020a1090;
-  backdrop-filter: blur(30px) saturate(180%);
-  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  border-color: #c5e1ec70;
+  background: #10232f33;
+  box-shadow: inset 0 1px 0 #ffffff38, inset 0 -1px 0 #5ed0e224, 0 22px 60px #020a1090;
+  backdrop-filter: blur(20px) saturate(185%);
+  -webkit-backdrop-filter: blur(20px) saturate(185%);
 }
 
 html[data-theme="dark"] .auth-card {
   background:
-    radial-gradient(ellipse at 0 0, #5ed0e22b, transparent 58%),
-    linear-gradient(145deg, #2c61747f, #10232f45 56%, #1d405266);
+    radial-gradient(ellipse at 0 0, #5ed0e21c, transparent 58%),
+    linear-gradient(145deg, #2c61744d, #10232f1c 56%, #1d405233);
   box-shadow: inset 0 1px 0 #ffffff38, inset 0 -1px 0 #5ed0e22b, 0 12px 30px #020a1040;
-  backdrop-filter: blur(24px) saturate(175%);
-  -webkit-backdrop-filter: blur(24px) saturate(175%);
+  backdrop-filter: blur(16px) saturate(175%);
+  -webkit-backdrop-filter: blur(16px) saturate(175%);
 }
 
 html[data-theme="dark"] .auth-illustration {
@@ -605,22 +694,22 @@ html[data-theme="dark"] .auth-illustration {
 
 html[data-theme="dark"] .app-shell .topbar,
 html[data-theme="dark"] .landing-header {
-  border-color: #c5e1ec24;
-  background: #10232fa8;
+  border-color: #c5e1ec48;
+  background: #10232f4d;
   color: #e4edf4;
-  box-shadow: inset 0 1px 0 #ffffff12;
-  backdrop-filter: blur(18px) saturate(175%);
-  -webkit-backdrop-filter: blur(18px) saturate(175%);
+  box-shadow: inset 0 1px 0 #ffffff2b, 0 8px 26px #020a1040;
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
 }
 
 html[data-theme="dark"] .landing-page .landing-header-scrolled,
 html[data-theme="dark"] .guest-page .landing-header-scrolled,
 html[data-theme="dark"] .app-shell .topbar-scrolled {
-  border-bottom-color: #c5e1ec45;
-  background: #10232fc2;
-  box-shadow: 0 8px 30px #020a1070, inset 0 1px 0 #ffffff1a;
-  backdrop-filter: blur(24px) saturate(190%);
-  -webkit-backdrop-filter: blur(24px) saturate(190%);
+  border-bottom-color: #c5e1ec65;
+  background: #10232f59;
+  box-shadow: 0 8px 30px #020a1070, inset 0 1px 0 #ffffff30;
+  backdrop-filter: blur(18px) saturate(190%);
+  -webkit-backdrop-filter: blur(18px) saturate(190%);
 }
 
 html[data-theme="dark"] .landing-header .logo,
@@ -669,21 +758,23 @@ html[data-theme="dark"] .instruction-card,
 html[data-theme="dark"] .question-card,
 html[data-theme="dark"] .result-card {
   border-color: #c5e1ec38;
-  background: #172e3b99;
+  background:
+    radial-gradient(ellipse at 12% 0%, #5ed0e21c, transparent 58%),
+    linear-gradient(135deg, #22485859, #172e3b66);
   color: #e4edf4;
-  box-shadow: inset 0 1px 0 #ffffff18, 0 8px 22px #020a1040;
-  backdrop-filter: blur(16px) saturate(155%);
-  -webkit-backdrop-filter: blur(16px) saturate(155%);
+  box-shadow: inset 0 1px 0 #ffffff2e, inset 0 -1px 0 #5ed0e218, 0 10px 24px #020a1055;
+  backdrop-filter: blur(14px) saturate(180%);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
 }
 
 html[data-theme="dark"] .subject-card {
   border-color: #76d5e547;
   background:
-    radial-gradient(ellipse at 8% 0%, #5ed0e238, transparent 58%),
-    linear-gradient(145deg, #255466c7, #172e3bbd);
+    radial-gradient(ellipse at 8% 0%, #5ed0e21c, transparent 58%),
+    linear-gradient(145deg, #25546659, #172e3b66);
   box-shadow: inset 0 1px 0 #ffffff38, inset 0 -1px 0 #5ed0e222, 0 12px 28px #020a1055;
-  backdrop-filter: blur(24px) saturate(180%);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(14px) saturate(180%);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
 }
 
 html[data-theme="dark"] .subject-card:hover {
@@ -700,11 +791,11 @@ html[data-theme="dark"] .points-card {
   border-color: #76d5e547;
   border-left-color: #5ed0e2;
   background:
-    radial-gradient(ellipse at 8% 0%, #5ed0e230, transparent 58%),
-    linear-gradient(135deg, #214b5ac7, #172e3bbd);
+    radial-gradient(ellipse at 8% 0%, #5ed0e218, transparent 58%),
+    linear-gradient(135deg, #214b5a59, #172e3b66);
   box-shadow: inset 0 1px 0 #ffffff35, inset 0 -1px 0 #5ed0e21c, 0 10px 24px #020a104d;
-  backdrop-filter: blur(24px) saturate(180%);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(14px) saturate(180%);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
 }
 
 html[data-theme="dark"] .landing-summary-heading>span,
@@ -719,9 +810,11 @@ html[data-theme="dark"] .result-icon {
 html[data-theme="dark"] .landing-card select,
 html[data-theme="dark"] .class-picker select,
 html[data-theme="dark"] .auth-card input {
-  border-color: #375866;
-  background: #0d202b;
+  border-color: #527483;
+  background: #0d202b70;
   color: #e4edf4;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
 html[data-theme="dark"] .landing-card .select-control,
@@ -742,12 +835,12 @@ html[data-theme="dark"] .class-picker {
 }
 
 html[data-theme="dark"] .option {
-  border-color: #c5e1ec30;
-  background: #173747a3;
+  border-color: #c5e1ec50;
+  background: #1737474d;
   color: #dce8ee;
-  box-shadow: inset 0 1px 0 #ffffff14, 0 4px 12px #020a1040;
-  backdrop-filter: blur(14px) saturate(150%);
-  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  box-shadow: inset 0 1px 0 #ffffff25, 0 6px 16px #020a1040;
+  backdrop-filter: blur(12px) saturate(175%);
+  -webkit-backdrop-filter: blur(12px) saturate(175%);
 }
 
 html[data-theme="dark"] .option.selected {
@@ -767,10 +860,12 @@ html[data-theme="dark"] .instruction-line {
 html[data-theme="dark"] .secondary,
 html[data-theme="dark"] .theme-toggle,
 html[data-theme="dark"] .logout {
-  border-color: #c5e1ec30;
-  background: #ffffff0d;
+  border-color: #c5e1ec48;
+  background: #ffffff12;
   color: #cde2eb;
-  box-shadow: inset 0 1px 0 #ffffff12;
+  box-shadow: inset 0 1px 0 #ffffff2b, 0 4px 12px #020a1030;
+  backdrop-filter: blur(16px) saturate(170%);
+  -webkit-backdrop-filter: blur(16px) saturate(170%);
 }
 
 html[data-theme="dark"] .timer {
@@ -793,11 +888,14 @@ html[data-theme="dark"] .progress span {
 
 html[data-theme="dark"] .note,
 html[data-theme="dark"] .empty {
-  border-color: #c5e1ec38;
-  background: #17313c99;
+  border-color: #c5e1ec50;
+  background:
+    radial-gradient(ellipse at 12% 0%, #5ed0e218, transparent 58%),
+    linear-gradient(135deg, #21445159, #17313c66);
   color: #b7cbd4;
-  backdrop-filter: blur(14px) saturate(150%);
-  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  box-shadow: inset 0 1px 0 #ffffff28, 0 8px 20px #020a1040;
+  backdrop-filter: blur(14px) saturate(175%);
+  -webkit-backdrop-filter: blur(14px) saturate(175%);
 }
 
 html[data-theme="dark"] .error,
@@ -829,11 +927,14 @@ html[data-theme="dark"] .grade {
 }
 
 html[data-theme="dark"] .guest-selection {
-  border-color: #c5e1ec38;
-  background: #10232f99;
+  border-color: #c5e1ec55;
+  background:
+    radial-gradient(ellipse at 8% 0%, #5ed0e222, transparent 60%),
+    linear-gradient(135deg, #173a4b66, #10232f4d);
   color: #e4edf4;
-  backdrop-filter: blur(22px) saturate(160%);
-  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  box-shadow: inset 0 1px 0 #ffffff2e, inset 0 -1px 0 #5ed0e218, 0 16px 36px #020a1055;
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
 }
 
 html[data-theme="dark"] .auth-layout,
@@ -876,9 +977,11 @@ html[data-theme="dark"] .guest-selection label {
 }
 
 html[data-theme="dark"] .guest-selection select {
-  border-color: #375866;
-  background: #0d202b;
+  border-color: #527483;
+  background: #0d202b70;
   color: #e4edf4;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }
 
 html[data-theme="dark"] .guest-back,
@@ -887,9 +990,12 @@ html[data-theme="dark"] .guest-practice-link {
 }
 
 html[data-theme="dark"] .guest-entry {
-  border-color: #375866;
-  background: #17313c;
+  border-color: #c5e1ec48;
+  background: #17313c80;
   color: #74d9e8;
+  box-shadow: inset 0 1px 0 #ffffff2b, 0 4px 12px #020a1030;
+  backdrop-filter: blur(16px) saturate(170%);
+  -webkit-backdrop-filter: blur(16px) saturate(170%);
 }
 
 @media (max-width: 650px) {
