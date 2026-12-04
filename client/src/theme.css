@@ -74,8 +74,8 @@ body::after {
   border: 1px solid #ffffffed;
   border-radius: 26px;
   background:
-    radial-gradient(ellipse at 12% 0%, #ffffffa8, transparent 62%),
-    linear-gradient(145deg, #ffffff80, #e8f8fc59 55%, #ffffff70);
+    radial-gradient(ellipse at 12% 0%, #ffffffd9, transparent 62%),
+    linear-gradient(145deg, #ffffffed, #e8f8fce8 55%, #fffffff0);
   box-shadow: inset 0 1px 0 #ffffffed, inset 0 -1px 0 #d9edf080, 0 24px 64px #24799a24;
   backdrop-filter: blur(24px) saturate(170%);
   -webkit-backdrop-filter: blur(24px) saturate(170%);
@@ -117,8 +117,8 @@ body::after {
   border: 0;
   border-radius: 26px 0 0 26px;
   background:
-    radial-gradient(ellipse at 0 0, #ffffffc4, transparent 62%),
-    linear-gradient(145deg, #ffffffd9, #eaf8fbc9 58%, #ffffffb8);
+    radial-gradient(ellipse at 0 0, #ffffffff, transparent 62%),
+    linear-gradient(145deg, #fffffff5, #eaf8fcf2 58%, #fffffff0);
   box-shadow: inset 0 1px 0 #ffffffed, inset 0 -1px 0 #d9edf099, 0 12px 30px #39799112;
   padding: 20px 42px;
   backdrop-filter: blur(24px) saturate(165%);
@@ -277,8 +277,8 @@ body::after {
 .landing-card {
   border-color: #ffffffed;
   background:
-    radial-gradient(ellipse at 8% 0%, #ffffffb8, transparent 58%),
-    linear-gradient(145deg, #ffffffbd, #e8f8fba3 58%, #ffffffa3);
+    radial-gradient(ellipse at 8% 0%, #ffffffed, transparent 58%),
+    linear-gradient(145deg, #fffffff2, #e8f8fcef 58%, #fffffff0);
   box-shadow: inset 0 1px 0 #ffffffed, inset 0 -1px 0 #d9edf099, 0 16px 38px #39799118;
   backdrop-filter: blur(22px) saturate(175%);
   -webkit-backdrop-filter: blur(22px) saturate(175%);
@@ -386,8 +386,8 @@ body::after {
   border: 1px solid #ffffffed;
   border-radius: 24px;
   background:
-    radial-gradient(ellipse at 8% 0%, #ffffffb8, transparent 58%),
-    linear-gradient(145deg, #ffffffa8, #e8f8fc99 58%, #ffffffa3);
+    radial-gradient(ellipse at 8% 0%, #ffffffed, transparent 58%),
+    linear-gradient(145deg, #fffffff2, #e8f8fcef 58%, #fffffff0);
   box-shadow: 0 18px 44px #39799124, inset 0 1px 0 #ffffffed, inset 0 -1px 0 #d9edf080;
   padding: 32px;
   backdrop-filter: blur(22px) saturate(175%);
@@ -397,8 +397,8 @@ body::after {
 .guest-selection {
   border-color: #c6e5ec;
   background:
-    radial-gradient(ellipse at 8% 0%, #ffffffb8, transparent 60%),
-    linear-gradient(145deg, #ffffffbd, #e8f8fba8);
+    radial-gradient(ellipse at 8% 0%, #ffffffed, transparent 60%),
+    linear-gradient(145deg, #fffffff2, #e8f8fcef);
   box-shadow: inset 0 1px 0 #ffffffed, inset 0 -1px 0 #d9edf080, 0 14px 32px #39799118;
   backdrop-filter: blur(22px) saturate(175%);
   -webkit-backdrop-filter: blur(22px) saturate(175%);
@@ -426,8 +426,8 @@ body::after {
   border-color: #c6e5ec;
   border-radius: 18px;
   background:
-    radial-gradient(ellipse at 10% 0%, #ffffffb8, transparent 60%),
-    linear-gradient(145deg, #ffffffc4, #eaf8fbc2);
+    radial-gradient(ellipse at 10% 0%, #ffffffed, transparent 60%),
+    linear-gradient(145deg, #fffffff2, #eaf8fcef);
   box-shadow: 0 10px 24px #316c7a18, inset 0 1px 0 #ffffffed, inset 0 -1px 0 #d9edf080;
   backdrop-filter: blur(18px) saturate(165%);
   -webkit-backdrop-filter: blur(18px) saturate(165%);
@@ -648,7 +648,7 @@ html[data-theme="dark"] .auth-card,
 html[data-theme="dark"] .content,
 html[data-theme="dark"] .landing-card {
   border-color: #c5e1ec45;
-  background: #10232f73;
+  background: #10232fe6;
   color: #e4edf4;
   box-shadow: inset 0 1px 0 #ffffff2b, inset 0 -1px 0 #5ed0e218, 0 15px 34px #020a1080;
   backdrop-filter: blur(18px) saturate(180%);
@@ -657,7 +657,7 @@ html[data-theme="dark"] .landing-card {
 
 html[data-theme="dark"] .content {
   border-color: #c5e1ec55;
-  background: #10232f66;
+  background: #10232feb;
   box-shadow: inset 0 1px 0 #ffffff2d, inset 0 -1px 0 #5ed0e21a, 0 18px 44px #020a1070;
   backdrop-filter: blur(18px) saturate(180%);
   -webkit-backdrop-filter: blur(18px) saturate(180%);
@@ -665,7 +665,7 @@ html[data-theme="dark"] .content {
 
 html[data-theme="dark"] .auth-layout {
   border-color: #c5e1ec70;
-  background: #10232f4d;
+  background: #10232fe3;
   box-shadow: inset 0 1px 0 #ffffff38, inset 0 -1px 0 #5ed0e224, 0 22px 60px #020a1090;
   backdrop-filter: blur(20px) saturate(185%);
   -webkit-backdrop-filter: blur(20px) saturate(185%);
@@ -673,8 +673,8 @@ html[data-theme="dark"] .auth-layout {
 
 html[data-theme="dark"] .auth-card {
   background:
-    radial-gradient(ellipse at 0 0, #5ed0e230, transparent 58%),
-    linear-gradient(145deg, #2c617466, #10232f30 56%, #1d40524d);
+    radial-gradient(ellipse at 0 0, #5ed0e238, transparent 58%),
+    linear-gradient(145deg, #2c6174e6, #10232fdf 56%, #1d4052d9);
   box-shadow: inset 0 1px 0 #ffffff38, inset 0 -1px 0 #5ed0e22b, 0 12px 30px #020a1040;
   backdrop-filter: blur(16px) saturate(175%);
   -webkit-backdrop-filter: blur(16px) saturate(175%);
@@ -759,8 +759,8 @@ html[data-theme="dark"] .question-card,
 html[data-theme="dark"] .result-card {
   border-color: #c5e1ec38;
   background:
-    radial-gradient(ellipse at 12% 0%, #5ed0e21c, transparent 58%),
-    linear-gradient(135deg, #22485873, #172e3b80);
+    radial-gradient(ellipse at 12% 0%, #5ed0e22e, transparent 58%),
+    linear-gradient(135deg, #224858e6, #172e3be6);
   color: #e4edf4;
   box-shadow: inset 0 1px 0 #ffffff2e, inset 0 -1px 0 #5ed0e218, 0 10px 24px #020a1055;
   backdrop-filter: blur(14px) saturate(180%);
@@ -929,8 +929,8 @@ html[data-theme="dark"] .grade {
 html[data-theme="dark"] .guest-selection {
   border-color: #c5e1ec55;
   background:
-    radial-gradient(ellipse at 8% 0%, #5ed0e222, transparent 60%),
-    linear-gradient(135deg, #173a4b80, #10232f66);
+    radial-gradient(ellipse at 8% 0%, #5ed0e238, transparent 60%),
+    linear-gradient(135deg, #173a4be6, #10232fdf);
   color: #e4edf4;
   box-shadow: inset 0 1px 0 #ffffff2e, inset 0 -1px 0 #5ed0e218, 0 16px 36px #020a1055;
   backdrop-filter: blur(16px) saturate(180%);
