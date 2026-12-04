@@ -1127,7 +1127,7 @@ html[data-theme="dark"] :where(
   .guest-page .landing-header-scrolled,
   .app-shell .topbar-scrolled
 ) {
-  background: rgba(255, 255, 255, .86);
+  background: rgba(255, 255, 255, .58);
 }
 
 html[data-theme="dark"] :where(
@@ -1143,7 +1143,7 @@ html[data-theme="dark"] :where(
   .guest-page .landing-header-scrolled,
   .app-shell .topbar-scrolled
 ) {
-  background: #10232fE6;
+  background: rgba(16, 35, 47, .54);
 }
 
 /* Unified glass surfaces for both themes */
@@ -1179,7 +1179,7 @@ html[data-theme="dark"] :where(
   .guest-page .landing-header,
   .app-shell .topbar
 ) {
-  background: rgba(255, 255, 255, .62);
+  background: rgba(255, 255, 255, .48);
   backdrop-filter: blur(22px) saturate(180%);
   -webkit-backdrop-filter: blur(22px) saturate(180%);
 }
@@ -1216,7 +1216,7 @@ html[data-theme="dark"] :is(
   .guest-page .landing-header,
   .app-shell .topbar
 ) {
-  background: rgba(16, 35, 47, .58);
+  background: rgba(16, 35, 47, .44);
   backdrop-filter: blur(22px) saturate(185%);
   -webkit-backdrop-filter: blur(22px) saturate(185%);
 }
